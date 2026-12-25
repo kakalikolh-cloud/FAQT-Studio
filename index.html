@@ -17,11 +17,14 @@
 /* Hallmark · pre-emit critique: P4 H3 E3 S4 R3 V3 · weakest: hero had an orb visual and eyebrow, replaced by a poster headline and the numbered plate index */
 /* Hallmark · reworded "привет, я nickname." to "привет, я начинающий видеомонтажёр." · brand renamed FAQT Studio, placeholder name removed */
 /* Hallmark · hero-review: ship · subagent fresh context, 2026-12-25 · no hero blocker; later optional: real stills and a niche headline */
+/* Hallmark · finish-review: fix · subagent fresh context, 2026-12-25 · seams trimmed to one gap, study disclosure moved above plates, EN covers alts and nav labels; swap-test heads noted, copy kept */
+/* Hallmark · owner-requested motion: smooth anchor scroll, hero entrance, one scroll reveal per block, hover colour transitions · reduced-motion fallback in base.css and below */
 /* Hallmark · dropped "видеомонтаж · motion · sound", "01 / обо мне", "02 / портфолио", "03 / что я делаю", "04 / процесс", "05 / контакты", "creative video production / 2026" · Floor 54, 63 and 67 forbid eyebrows, middle-dot meta labels and tracked caps labels */
 @import url("./tokens.css");
 @import url("./base.css");
 
 :root { --nav-height: 72px; }
+html { scroll-behavior: smooth; }
 
 h1, h2, h3, .display { text-transform: uppercase; }
 h3 { font-weight: 400; }
@@ -63,7 +66,7 @@ h3 { font-weight: 400; }
 .hero__lead { margin-top: var(--space-lg); max-width: 46ch; font-size: var(--text-lead); font-weight: 300; line-height: 1.45; color: var(--color-ink-2); text-wrap: balance; }
 .hero__actions { display: flex; justify-content: center; gap: var(--space-sm); margin-top: var(--space-xl); }
 .work { padding-block: var(--section-gap-l) var(--section-gap); }
-.work__head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-xl); flex-wrap: wrap; margin-bottom: var(--space-2xl); }
+.work__head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-xl); flex-wrap: wrap; margin-bottom: var(--space-xl); }
 .work__head h2 { flex: 0 1 auto; }
 .work__sub { padding-bottom: var(--space-xs); font-size: var(--text-lead); line-height: 1.4; color: var(--color-ink-2); }
 .plates { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-2xl); align-items: start; }
@@ -78,10 +81,10 @@ h3 { font-weight: 400; }
 .plate__no { display: block; font-size: var(--text-sm); line-height: 1.4; color: var(--color-muted); }
 .plate h3 { margin-top: var(--space-3xs); font-size: var(--text-title); line-height: 1.15; }
 .plate__cap p { margin-top: var(--space-xs); max-width: 44ch; font-size: var(--text-md); line-height: 1.55; color: var(--color-ink-2); }
-.notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-md); margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
+.notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-md); margin: 0 0 var(--space-2xl); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
 .notes p { max-width: 52ch; font-size: var(--text-sm); line-height: 1.6; color: var(--color-muted); }
 
-.about { padding-block: var(--section-gap); }
+.about { padding-block: 0 var(--section-gap-s); }
 .about__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-2xl); align-items: start; }
 .about__col { grid-column: 1 / span 6; min-width: 0; }
 .about__body { margin-top: var(--space-lg); max-width: 46ch; font-size: var(--text-lg); line-height: 1.5; color: var(--color-ink-2); }
@@ -92,31 +95,31 @@ h3 { font-weight: 400; }
 .principles__n { font-size: var(--text-sm); line-height: 1.4; color: var(--color-muted); }
 .principles__t { font-family: var(--font-display); font-weight: 400; font-size: var(--text-2xl); line-height: 1.1; letter-spacing: var(--tracking-display); text-transform: uppercase; color: var(--color-ink); }
 
-.services { padding-block: var(--section-gap) var(--section-gap-s); }
+.services { padding-block: 0 var(--section-gap); }
 .services h2 { margin-bottom: var(--space-2xl); }
 .services__set { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); }
 .service { grid-column: span 4; min-width: 0; padding-left: var(--space-lg); border-left: var(--rule-hair) solid var(--color-rule); }
 .service:first-child { grid-column: 1 / span 4; padding-left: 0; border-left: 0; }
-.service h3 { font-size: var(--text-title); }
-.service p { margin-top: var(--space-sm); max-width: 34ch; font-size: var(--text-md); line-height: 1.55; color: var(--color-ink-2); }
+.service h3 { font-size: var(--text-2xl); line-height: 1.05; }
+.service p { margin-top: var(--space-md); max-width: 32ch; font-size: var(--text-lg); line-height: 1.45; color: var(--color-ink-2); }
 
-.process { padding-block: var(--section-gap); }
+.process { padding-block: 0; }
 .process h2 { margin-bottom: var(--space-2xl); }
 .steps { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); margin: 0; padding: var(--space-xl) 0 0; list-style: none; border-top: var(--rule-hair) solid var(--color-rule); }
 .step { grid-column: span 3; min-width: 0; padding-left: var(--space-lg); border-left: var(--rule-hair) solid var(--color-rule); }
 .step:first-child { grid-column: 1 / span 3; padding-left: 0; border-left: 0; }
-.step__n { display: block; font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-section); line-height: 1; letter-spacing: var(--tracking-display); color: var(--color-ink); }
-.step h3 { margin-top: var(--space-xs); font-size: var(--text-xl); line-height: 1.1; }
-.step p { margin-top: var(--space-xs); max-width: 30ch; font-size: var(--text-md); line-height: 1.55; color: var(--color-ink-2); }
+.step__n { display: block; font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-display-s); line-height: 1; letter-spacing: var(--tracking-display); color: var(--color-ink); }
+.step h3 { margin-top: var(--space-xs); font-size: var(--text-2xl); line-height: 1.05; }
+.step p { margin-top: var(--space-sm); max-width: 30ch; font-size: var(--text-md); line-height: 1.55; color: var(--color-ink-2); }
 
-.close { padding-block: var(--section-gap-l); background: var(--color-paper-2); }
+.close { padding-block: var(--section-gap-s) var(--section-gap); background: var(--color-paper-2); }
 .close__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); }
 .close h2 { grid-column: 1 / -1; max-width: 20ch; font-size: var(--text-display); line-height: 1; }
 .close__body { grid-column: 1 / span 6; min-width: 0; }
 .close__body .lead { max-width: 46ch; font-weight: 300; color: var(--color-ink); }
 .close__note { margin-top: var(--space-md); max-width: 56ch; font-size: var(--text-sm); line-height: 1.6; color: var(--color-muted); }
 
-.foot { padding-block: var(--space-3xl) var(--space-2xl); }
+.foot { padding-block: var(--space-lg) var(--space-2xl); }
 .foot__statement { max-width: 16ch; font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-display-s); line-height: 1.02; letter-spacing: var(--tracking-display); text-transform: uppercase; color: var(--color-ink); }
 .foot__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); flex-wrap: wrap; margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
 .foot__copy { font-size: var(--text-sm); line-height: 1.5; color: var(--color-ink-2); }
@@ -129,7 +132,23 @@ h3 { font-weight: 400; }
 .foot__credits a:hover { color: var(--color-ink); }
 .foot__credits a:active { color: var(--color-ink); }
 
+.site-nav a, .wordmark, .foot__nav a, .foot__credits a, .btn, .lang { transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+@keyframes rise { from { opacity: 0; transform: translateY(var(--space-md)); } to { opacity: 1; transform: translateY(0); } }
+.hero h1 { animation: rise calc(var(--dur-long) * 2) var(--ease-out) both; }
+.hero__lead { animation: rise calc(var(--dur-long) * 2) var(--ease-out) calc(var(--dur-short) * 0.75) both; }
+.hero__actions { animation: rise calc(var(--dur-long) * 2) var(--ease-out) calc(var(--dur-short) * 1.4) both; }
+.js-reveal [data-reveal] { opacity: 0; transform: translateY(var(--space-lg)); transition: opacity calc(var(--dur-long) * 1.4) var(--ease-out), transform calc(var(--dur-long) * 1.4) var(--ease-out); }
+.js-reveal [data-reveal].is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero h1, .hero__lead, .hero__actions { animation: none; }
+  .site-nav a, .wordmark, .foot__nav a, .foot__credits a, .btn, .lang { transition: none; }
+  .js-reveal [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
+
 @media (max-width: 60rem) {
+  html { scroll-padding-top: var(--space-md); }
   .site-head { position: static; }
   .site-head__in { flex-wrap: wrap; gap: var(--space-xs) var(--space-md); min-height: 0; padding-block: var(--space-sm) var(--space-xs); }
   .wordmark { font-size: var(--text-lg); }
@@ -156,13 +175,18 @@ h3 { font-weight: 400; }
   .foot__row { flex-direction: column; align-items: flex-start; gap: var(--space-md); }
 }
   </style>
+  <script>
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-reveal');
+    }
+  </script>
 </head>
 <body>
   <a class="skip" href="#main" data-i="skip">К содержанию</a>
   <header class="site-head">
     <div class="container site-head__in">
       <a class="wordmark" href="#home" data-i="brand">FAQT Studio</a>
-      <nav class="site-nav" aria-label="Основная навигация">
+      <nav class="site-nav" aria-label="Основная навигация" data-aria-i="navLabel">
         <a href="#about" data-i="navAbout">Обо мне</a>
         <a href="#work" data-i="navWork">Работы</a>
         <a href="#services" data-i="navServices">Услуги</a>
@@ -188,13 +212,17 @@ h3 { font-weight: 400; }
 
     <section class="work" id="work" aria-labelledby="work-title">
       <div class="container">
-        <div class="work__head">
+        <div class="work__head" data-reveal>
           <h2 id="work-title" data-i="workTitle">Избранные работы.</h2>
           <p class="work__sub" data-i="workSub">Учебные и личные проекты</p>
         </div>
+        <div class="notes" data-reveal>
+          <p data-i="heroNote">Учебное портфолио. Примеры работ будут добавлены по мере создания.</p>
+          <p data-i="workNote">Это карточки-заготовки. Замени их своими видео, когда работы будут готовы. Не выдавай чужие ролики за свои.</p>
+        </div>
         <div class="plates">
-          <figure class="plate plate--a">
-            <div class="plate__img" data-slot="work-gaming" data-alt="Кадр для будущего ролика Gaming Edit">
+          <figure class="plate plate--a" data-reveal>
+            <div class="plate__img" data-slot="work-gaming" data-alt="Кадр для будущего ролика Gaming Edit" data-alt-i="altGaming">
               <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Arcade_%288409657650%29.jpg/1280px-Arcade_%288409657650%29.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Arcade_%288409657650%29.jpg/960px-Arcade_%288409657650%29.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Arcade_%288409657650%29.jpg/1280px-Arcade_%288409657650%29.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Arcade_%288409657650%29.jpg/1920px-Arcade_%288409657650%29.jpg 1920w" sizes="(min-width: 90rem) 864px, (min-width: 60rem) 60vw, 100vw" width="2448" height="2448" loading="lazy" decoding="async" alt="Чёрный аркадный джойстик с красно-белыми кнопками на тёмной панели" style="object-position: 35% 50%">
             </div>
             <figcaption class="plate__cap">
@@ -203,8 +231,8 @@ h3 { font-weight: 400; }
               <p data-i="p1">Динамичная нарезка, синхронизация с музыкой и эффекты.</p>
             </figcaption>
           </figure>
-          <figure class="plate plate--b">
-            <div class="plate__img" data-slot="work-podcast" data-alt="Кадр для будущего ролика Podcast Shorts">
+          <figure class="plate plate--b" data-reveal>
+            <div class="plate__img" data-slot="work-podcast" data-alt="Кадр для будущего ролика Podcast Shorts" data-alt-i="altPodcast">
               <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Shure_SM7.jpg/1280px-Shure_SM7.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Shure_SM7.jpg/960px-Shure_SM7.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Shure_SM7.jpg/1280px-Shure_SM7.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Shure_SM7.jpg/1920px-Shure_SM7.jpg 1920w" sizes="(min-width: 90rem) 416px, (min-width: 60rem) 29vw, 100vw" width="3024" height="4032" loading="lazy" decoding="async" alt="Динамический микрофон на стойке на фоне серого акустического поролона" style="object-position: 50% 45%">
             </div>
             <figcaption class="plate__cap">
@@ -213,8 +241,8 @@ h3 { font-weight: 400; }
               <p data-i="p2">Монтаж речи, субтитры, акценты и ритм.</p>
             </figcaption>
           </figure>
-          <figure class="plate plate--c">
-            <div class="plate__img" data-slot="work-travel" data-alt="Кадр для будущего ролика Travel Edit">
+          <figure class="plate plate--c" data-reveal>
+            <div class="plate__img" data-slot="work-travel" data-alt="Кадр для будущего ролика Travel Edit" data-alt-i="altTravel">
               <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Hiking_Parumba%2C_half-winter_half-autumn%2C_November_2020_01.jpg/1280px-Hiking_Parumba%2C_half-winter_half-autumn%2C_November_2020_01.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Hiking_Parumba%2C_half-winter_half-autumn%2C_November_2020_01.jpg/960px-Hiking_Parumba%2C_half-winter_half-autumn%2C_November_2020_01.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Hiking_Parumba%2C_half-winter_half-autumn%2C_November_2020_01.jpg/1280px-Hiking_Parumba%2C_half-winter_half-autumn%2C_November_2020_01.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Hiking_Parumba%2C_half-winter_half-autumn%2C_November_2020_01.jpg/1920px-Hiking_Parumba%2C_half-winter_half-autumn%2C_November_2020_01.jpg 1920w" sizes="(min-width: 90rem) 416px, (min-width: 60rem) 29vw, 100vw" width="3655" height="5482" loading="lazy" decoding="async" alt="Два крошечных туриста на покрытом инеем хребте на фоне ясного неба" style="object-position: 62% 35%">
             </div>
             <figcaption class="plate__cap">
@@ -223,8 +251,8 @@ h3 { font-weight: 400; }
               <p data-i="p3">Атмосферные кадры, цвет и музыкальная история.</p>
             </figcaption>
           </figure>
-          <figure class="plate plate--d">
-            <div class="plate__img" data-slot="work-commercial" data-alt="Кадр для будущего ролика Commercial Concept">
+          <figure class="plate plate--d" data-reveal>
+            <div class="plate__img" data-slot="work-commercial" data-alt="Кадр для будущего ролика Commercial Concept" data-alt-i="altCommercial">
               <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Perfume_glass_bottle.jpg/1280px-Perfume_glass_bottle.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Perfume_glass_bottle.jpg/960px-Perfume_glass_bottle.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Perfume_glass_bottle.jpg/1280px-Perfume_glass_bottle.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Perfume_glass_bottle.jpg/1920px-Perfume_glass_bottle.jpg 1920w" sizes="(min-width: 90rem) 864px, (min-width: 60rem) 60vw, 100vw" width="3648" height="2736" loading="lazy" decoding="async" alt="Ребристый стеклянный флакон духов с чёрной крышкой на светлой деревянной полке">
             </div>
             <figcaption class="plate__cap">
@@ -234,41 +262,37 @@ h3 { font-weight: 400; }
             </figcaption>
           </figure>
         </div>
-        <div class="notes">
-          <p data-i="heroNote">Учебное портфолио. Примеры работ будут добавлены по мере создания.</p>
-          <p data-i="workNote">Это карточки-заготовки. Замени их своими видео, когда работы будут готовы. Не выдавай чужие ролики за свои.</p>
-        </div>
       </div>
     </section>
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="container about__grid">
-        <div class="about__col">
+        <div class="about__col" data-reveal>
           <h2 id="about-title" data-i="aboutTitle">Привет, я начинающий видеомонтажёр.</h2>
           <p class="about__body" data-i="aboutText">Я начинающий видеомонтажёр. Изучаю DaVinci Resolve и создаю динамичные ролики для разных форматов: от коротких вертикальных видео до игровых и рекламных монтажей. Здесь я собираю учебные и личные проекты, показываю свой прогресс и подход к монтажу.</p>
           <p class="about__skills" data-i="tags">DaVinci Resolve, Short-form, Sound Design, Color Grading, Motion</p>
         </div>
         <ol class="principles">
-          <li><span class="principles__n num">01</span><span class="principles__t" data-i="stat1">Динамичный монтаж</span></li>
-          <li><span class="principles__n num">02</span><span class="principles__t" data-i="stat2">Разные форматы</span></li>
-          <li><span class="principles__n num">03</span><span class="principles__t" data-i="stat3">Внимание к звуку</span></li>
-          <li><span class="principles__n num">04</span><span class="principles__t" data-i="stat4">Постоянное развитие</span></li>
+          <li data-reveal><span class="principles__n num">01</span><span class="principles__t" data-i="stat1">Динамичный монтаж</span></li>
+          <li data-reveal><span class="principles__n num">02</span><span class="principles__t" data-i="stat2">Разные форматы</span></li>
+          <li data-reveal><span class="principles__n num">03</span><span class="principles__t" data-i="stat3">Внимание к звуку</span></li>
+          <li data-reveal><span class="principles__n num">04</span><span class="principles__t" data-i="stat4">Постоянное развитие</span></li>
         </ol>
       </div>
     </section>
 
     <section class="services" id="services" aria-labelledby="services-title">
       <div class="container">
-        <h2 id="services-title" data-i="servicesTitle">Форматы и навыки.</h2>
+        <h2 id="services-title" data-i="servicesTitle" data-reveal>Форматы и навыки.</h2>
         <div class="services__set">
-          <div class="service">
+          <div class="service" data-reveal>
             <h3 data-i="s1t">Shorts &amp; Reels</h3>
             <p data-i="s1">Вертикальные ролики, динамичные склейки и субтитры.</p>
           </div>
-          <div class="service">
+          <div class="service" data-reveal>
             <h3 data-i="s2t">Gaming Edits</h3>
             <p data-i="s2">Игровые нарезки, ритм, эффекты и звуковые акценты.</p>
           </div>
-          <div class="service">
+          <div class="service" data-reveal>
             <h3 data-i="s3t">Video Effects</h3>
             <p data-i="s3">Переходы, базовая анимация, цветокоррекция и звук.</p>
           </div>
@@ -278,24 +302,24 @@ h3 { font-weight: 400; }
 
     <section class="process" aria-labelledby="process-title">
       <div class="container">
-        <h2 id="process-title" data-i="processTitle">От идеи до результата.</h2>
+        <h2 id="process-title" data-i="processTitle" data-reveal>От идеи до результата.</h2>
         <ol class="steps">
-          <li class="step">
+          <li class="step" data-reveal>
             <span class="step__n num">01</span>
             <h3 data-i="step1">Задача</h3>
             <p data-i="step1d">Понимаю цель и формат ролика.</p>
           </li>
-          <li class="step">
+          <li class="step" data-reveal>
             <span class="step__n num">02</span>
             <h3 data-i="step2">Монтаж</h3>
             <p data-i="step2d">Собираю историю и выстраиваю ритм.</p>
           </li>
-          <li class="step">
+          <li class="step" data-reveal>
             <span class="step__n num">03</span>
             <h3 data-i="step3">Детали</h3>
             <p data-i="step3d">Добавляю звук, текст и эффекты.</p>
           </li>
-          <li class="step">
+          <li class="step" data-reveal>
             <span class="step__n num">04</span>
             <h3 data-i="step4">Экспорт</h3>
             <p data-i="step4d">Проверяю качество и готовлю файл.</p>
@@ -306,8 +330,8 @@ h3 { font-weight: 400; }
 
     <section class="close grained" id="contact" aria-labelledby="contact-title">
       <div class="container close__in">
-        <h2 id="contact-title" data-i="contactTitle">Есть идея для видео?</h2>
-        <div class="close__body">
+        <h2 id="contact-title" data-i="contactTitle" data-reveal>Есть идея для видео?</h2>
+        <div class="close__body" data-reveal>
           <p class="lead" data-i="contactText">Раздел для рабочих контактов будет добавлен после согласования безопасного способа связи с родителями.</p>
           <p class="close__note" data-i="contactNote">Не публикуй домашний адрес, личный номер, документы или личные аккаунты. Для будущих заказов используй отдельный рабочий контакт с участием родителя или законного представителя.</p>
         </div>
@@ -317,17 +341,17 @@ h3 { font-weight: 400; }
 
   <footer class="foot">
     <div class="container">
-      <p class="foot__statement" data-i="footerStatement">Учебное портфолио видеомонтажёра.</p>
-      <div class="foot__row">
+      <p class="foot__statement" data-i="footerStatement" data-reveal>Учебное портфолио видеомонтажёра.</p>
+      <div class="foot__row" data-reveal>
         <p class="foot__copy">© <span id="year"></span> <span data-i="brand">FAQT Studio</span></p>
-        <nav class="foot__nav" aria-label="Разделы сайта">
+        <nav class="foot__nav" aria-label="Разделы сайта" data-aria-i="footNavLabel">
           <a href="#about" data-i="navAbout">Обо мне</a>
           <a href="#work" data-i="navWork">Работы</a>
           <a href="#services" data-i="navServices">Услуги</a>
           <a href="#contact" data-i="navContact">Связаться</a>
         </nav>
       </div>
-      <p class="foot__credits" data-i="footerCredits">Фотографии: <a href="https://commons.wikimedia.org/wiki/File:Arcade_(8409657650).jpg" rel="noopener">Faruk Ateş</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Shure_SM7.jpg" rel="noopener">The Midnite Wolf</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Hiking_Parumba,_half-winter_half-autumn,_November_2020_01.jpg" rel="noopener">Liridon</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Perfume_glass_bottle.jpg" rel="noopener">Santeri Viinamäki</a> (CC BY-SA 4.0).</p>
+      <p class="foot__credits" data-i="footerCredits" data-reveal>Фотографии: <a href="https://commons.wikimedia.org/wiki/File:Arcade_(8409657650).jpg" rel="noopener">Faruk Ateş</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Shure_SM7.jpg" rel="noopener">The Midnite Wolf</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Hiking_Parumba,_half-winter_half-autumn,_November_2020_01.jpg" rel="noopener">Liridon</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Perfume_glass_bottle.jpg" rel="noopener">Santeri Viinamäki</a> (CC BY-SA 4.0).</p>
     </div>
   </footer>
   <script>
@@ -335,6 +359,8 @@ h3 { font-weight: 400; }
     ru: {
       skip: 'К содержанию',
       brand: 'FAQT Studio',
+      navLabel: 'Основная навигация',
+      footNavLabel: 'Разделы сайта',
       navAbout: 'Обо мне',
       navWork: 'Работы',
       navServices: 'Услуги',
@@ -381,12 +407,18 @@ h3 { font-weight: 400; }
       contactTitle: 'Есть идея для видео?',
       contactText: 'Раздел для рабочих контактов будет добавлен после согласования безопасного способа связи с родителями.',
       contactNote: 'Не публикуй домашний адрес, личный номер, документы или личные аккаунты. Для будущих заказов используй отдельный рабочий контакт с участием родителя или законного представителя.',
+      altGaming: 'Чёрный аркадный джойстик с красно-белыми кнопками на тёмной панели',
+      altPodcast: 'Динамический микрофон на стойке на фоне серого акустического поролона',
+      altTravel: 'Два крошечных туриста на покрытом инеем хребте на фоне ясного неба',
+      altCommercial: 'Ребристый стеклянный флакон духов с чёрной крышкой на светлой деревянной полке',
       footerStatement: 'Учебное портфолио видеомонтажёра.',
       footerCredits: 'Фотографии: <a href="https://commons.wikimedia.org/wiki/File:Arcade_(8409657650).jpg" rel="noopener">Faruk Ateş</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Shure_SM7.jpg" rel="noopener">The Midnite Wolf</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Hiking_Parumba,_half-winter_half-autumn,_November_2020_01.jpg" rel="noopener">Liridon</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Perfume_glass_bottle.jpg" rel="noopener">Santeri Viinamäki</a> (CC BY-SA 4.0).'
     },
     en: {
       skip: 'Skip to content',
       brand: 'FAQT Studio',
+      navLabel: 'Main navigation',
+      footNavLabel: 'Site sections',
       navAbout: 'About me',
       navWork: 'Work',
       navServices: 'Services',
@@ -433,6 +465,10 @@ h3 { font-weight: 400; }
       contactTitle: 'Have a video idea?',
       contactText: 'A working contact section will be added after a safe way of getting in touch is agreed with parents.',
       contactNote: 'Do not publish your home address, personal phone number, documents or personal accounts. For future orders, use a separate work contact with a parent or legal guardian involved.',
+      altGaming: 'A black arcade joystick with red and white buttons on a dark panel',
+      altPodcast: 'A dynamic microphone on a stand against grey acoustic foam',
+      altTravel: 'Two tiny hikers on a frost-covered ridge under a clear sky',
+      altCommercial: 'A ribbed glass perfume bottle with a black cap on a light wooden shelf',
       footerStatement: 'A study portfolio of a video editor.',
       footerCredits: 'Photographs: <a href="https://commons.wikimedia.org/wiki/File:Arcade_(8409657650).jpg" rel="noopener">Faruk Ateş</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Shure_SM7.jpg" rel="noopener">The Midnite Wolf</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Hiking_Parumba,_half-winter_half-autumn,_November_2020_01.jpg" rel="noopener">Liridon</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Perfume_glass_bottle.jpg" rel="noopener">Santeri Viinamäki</a> (CC BY-SA 4.0).'
     }
@@ -453,10 +489,35 @@ h3 { font-weight: 400; }
       const value = translations[lang][el.dataset.i];
       if (value != null) el.innerHTML = value;
     });
+    document.querySelectorAll('[data-alt-i]').forEach((el) => {
+      const value = translations[lang][el.dataset.altI];
+      if (!value) return;
+      el.dataset.alt = value;
+      const img = el.querySelector('img');
+      if (img) img.alt = value;
+    });
+    document.querySelectorAll('[data-aria-i]').forEach((el) => {
+      const value = translations[lang][el.dataset.ariaI];
+      if (value) el.setAttribute('aria-label', value);
+    });
     document.title = titles[lang];
   }
   langBtn.addEventListener('click', () => applyLang(lang === 'ru' ? 'en' : 'ru'));
   document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script>
+  (() => {
+    if (!document.documentElement.classList.contains('js-reveal')) return;
+    const items = document.querySelectorAll('[data-reveal]');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px 0px 0px', threshold: 0.05 });
+    items.forEach((el) => io.observe(el));
+  })();
   </script>
   <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
