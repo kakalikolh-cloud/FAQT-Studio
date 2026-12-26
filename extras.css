@@ -89,15 +89,6 @@
   animation: pulseTeal 2.6s ease-in-out infinite;
 }
 
-.contact__note {
-  max-width: 68ch;
-  padding-left: 16px;
-  border-left: 1px solid rgba(255, 210, 122, 0.38);
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.66;
-}
-
 /* ——— footer ——— */
 
 .foot {
