@@ -1,423 +1,433 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FAQT Studio: видеомонтаж и учебное портфолио</title>
-  <meta name="description" content="Учебное портфолио видеомонтажёра FAQT Studio: монтаж коротких видео, игровых нарезок, звук и цветокоррекция.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQT Studio: портфолио видеомонтажёра</title>
+  <meta name="description" content="Учебное портфолио начинающего видеомонтажёра FAQT Studio: динамичные ролики, короткие форматы, игровые нарезки, звук, цвет и эффекты.">
+  <meta name="theme-color" content="#080706">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="FAQT Studio">
+  <meta property="og:url" content="https://faqt-studio.got-a.page/">
+  <meta property="og:title" content="FAQT Studio: портфолио видеомонтажёра">
+  <meta property="og:description" content="Учебное портфолио начинающего видеомонтажёра: динамичные ролики, короткие форматы, игровые нарезки, звук и цвет.">
+  <meta property="og:image" content="https://faqt-studio.got-a.page/assets/work-gaming-1400.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://faqt-studio.got-a.page/">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@200;400&family=Barlow:wght@300;400&display=swap" rel="stylesheet">
-  <style>
-/* Hallmark · shape: Corridor hero → numbered plate index · genre: atmospheric · theme: Darkroom (deal 1/3, seed prompt-b1b6·c5ce36d5·2026-12-25·r0) · redesign: full
- * hero: centred corridor, poster h1 over grained paper-2 well · nav: edge-aligned wordmark, links right, EN toggle · footer: statement over mast row and credits
- * imagery: four library plates, mono high=-20 shad=-12, numbered captions beneath · signature: poster headline flowing into four asymmetric numbered plates · darkroom: dark paper, condensed display 200, amber only on the primary action
- * axes: dark/display-condensed/chromatic-amber · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H3 E3 S4 R3 V3 · weakest: hero had an orb visual and eyebrow, replaced by a poster headline and the numbered plate index */
-/* Hallmark · reworded "привет, я nickname." to "привет, я начинающий видеомонтажёр." · brand renamed FAQT Studio, placeholder name removed */
-/* Hallmark · hero-review: ship · subagent fresh context, 2026-12-25 · no hero blocker; later optional: real stills and a niche headline */
-/* Hallmark · finish-review: fix · subagent fresh context, 2026-12-25 · seams trimmed to one gap, study disclosure moved above plates, EN covers alts and nav labels; swap-test heads noted, copy kept */
-/* Hallmark · owner-requested motion: smooth anchor scroll, hero entrance, one scroll reveal per block, hover colour transitions · reduced-motion fallback in base.css and below */
-/* Hallmark · dropped "видеомонтаж · motion · sound", "01 / обо мне", "02 / портфолио", "03 / что я делаю", "04 / процесс", "05 / контакты", "creative video production / 2026" · Floor 54, 63 and 67 forbid eyebrows, middle-dot meta labels and tracked caps labels */
-/* Design upgrade: gradients, enhanced animations, better contrast, hover effects */
-@import url("./tokens.css");
-@import url("./base.css");
-
-:root { --nav-height: 72px; }
-html { scroll-behavior: smooth; }
-
-/* Design upgrades */
-.hero__gradient {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, 
-    oklch(12.5% 0.008 55) 0%, 
-    oklch(16% 0.009 55) 50%, 
-    oklch(20.5% 0.01 55) 100%);
-  opacity: 0.7;
-  z-index: 0;
-}
-
-.hero h1 {
-  background: linear-gradient(135deg, 
-    var(--color-ink) 0%, 
-    var(--color-accent) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 30px oklch(73% 0.15 58 / 0.3);
-}
-
-.plate__img {
-  transition: transform 0.3s ease, filter 0.3s ease;
-  position: relative;
-}
-
-.plate__img::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, 
-    transparent 0%, 
-    oklch(73% 0.15 58 / 0.1) 100%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
-
-.plate:hover .plate__img {
-  transform: scale(1.05);
-  filter: brightness(1.1) contrast(1.1);
-}
-
-.plate:hover .plate__img::after {
-  opacity: 1;
-}
-
-.btn--primary {
-  position: relative;
-  overflow: hidden;
-}
-
-.btn--primary::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, 
-    oklch(73% 0.15 58 / 0.2) 0%, 
-    transparent 100%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.btn--primary:hover::before {
-  opacity: 1;
-}
-
-.site-head {
-  backdrop-filter: blur(10px);
-  background: oklch(12.5% 0.008 55 / 0.95);
-}
-
-.about__skills {
-  background: linear-gradient(135deg, 
-    oklch(20.5% 0.01 55) 0%, 
-    oklch(16% 0.009 55) 100%);
-  padding: var(--space-md);
-  border-radius: 4px;
-  border: 1px solid var(--color-rule);
-}
-
-h1, h2, h3, .display { text-transform: uppercase; }
-h3 { font-weight: 400; }
-
-.grained { position: relative; isolation: isolate; }
-.grained::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: var(--grain); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
-.grained > * { position: relative; z-index: 1; }
-
-.skip { position: fixed; top: var(--space-md); left: var(--space-md); z-index: var(--z-toast); display: inline-flex; align-items: center; min-height: 48px; padding-inline: var(--space-lg); background: var(--color-accent); color: var(--color-accent-ink); font-family: var(--font-display); font-weight: 400; font-size: var(--text-lg); line-height: 1; letter-spacing: var(--tracking-display); text-transform: uppercase; text-decoration: none; transform: translateY(calc(-100% - var(--space-2xl))); }
-.skip:focus, .skip:focus-visible { transform: none; }
-.skip:hover { background: color-mix(in oklab, var(--color-accent) 90%, var(--color-ink)); }
-.skip:active { background: color-mix(in oklab, var(--color-accent) 86%, var(--color-paper)); }
-
-.site-head { position: sticky; top: 0; z-index: var(--z-sticky); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
-.site-head__in { display: flex; align-items: center; gap: var(--space-xl); min-height: var(--nav-height); }
-.wordmark { margin-right: auto; font-family: var(--font-display); font-weight: 400; font-size: var(--text-xl); line-height: 1.05; letter-spacing: var(--tracking-display); text-transform: uppercase; text-decoration: none; color: var(--color-ink); white-space: nowrap; }
-.wordmark:hover { text-decoration: underline; text-decoration-thickness: var(--rule-hair); text-underline-offset: 0.18em; }
-.wordmark:active { color: var(--color-accent); }
-.site-nav { display: flex; align-items: center; gap: var(--space-lg); }
-.site-nav a { font-size: var(--text-md); color: var(--color-ink-2); text-decoration: none; white-space: nowrap; }
-.site-nav a:hover { color: var(--color-ink); text-decoration: underline; text-decoration-thickness: var(--rule-hair); text-underline-offset: 0.18em; }
-.site-nav a:active { color: var(--color-accent); }
-
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding-inline: var(--space-lg); border: var(--rule-hair) solid transparent; border-radius: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--text-lg); line-height: 1; letter-spacing: var(--tracking-display); text-transform: uppercase; text-decoration: none; white-space: nowrap; cursor: pointer; }
-.btn--primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
-.btn--primary:hover { background: color-mix(in oklab, var(--color-accent) 90%, var(--color-ink)); border-color: color-mix(in oklab, var(--color-accent) 90%, var(--color-ink)); }
-.btn--primary:active { background: color-mix(in oklab, var(--color-accent) 86%, var(--color-paper)); border-color: color-mix(in oklab, var(--color-accent) 86%, var(--color-paper)); }
-.btn--quiet { background: transparent; border-color: var(--color-rule); color: var(--color-ink); }
-.btn--quiet:hover { background: var(--color-paper-3); border-color: var(--color-ink); }
-.btn--quiet:active { background: var(--color-paper-3); border-color: var(--color-ink-2); }
-.btn:disabled, .lang:disabled { opacity: 0.5; cursor: not-allowed; }
-.lang { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 48px; padding-inline: var(--space-sm); background: transparent; border: var(--rule-hair) solid var(--color-rule); border-radius: 0; color: var(--color-ink-2); font-family: var(--font-display); font-weight: 400; font-size: var(--text-md); line-height: 1; letter-spacing: var(--tracking-display); text-transform: uppercase; white-space: nowrap; cursor: pointer; }
-.lang:hover { color: var(--color-ink); border-color: var(--color-ink); }
-.lang:active { background: var(--color-paper-3); color: var(--color-ink); }
-
-.hero { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: calc(100dvh - var(--nav-height)); padding-block: var(--space-2xl) var(--space-3xl); background: var(--color-paper-2); color: var(--color-ink); }
-.hero__in { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.hero h1 { max-width: 20ch; font-size: clamp(3.5rem, 9.4vw, 8.75rem); font-weight: var(--display-weight); line-height: 1; letter-spacing: var(--tracking-display); color: var(--color-ink); }
-.hero__lead { margin-top: var(--space-lg); max-width: 46ch; font-size: var(--text-lead); font-weight: 300; line-height: 1.45; color: var(--color-ink-2); text-wrap: balance; }
-.hero__actions { display: flex; justify-content: center; gap: var(--space-sm); margin-top: var(--space-xl); }
-.work { padding-block: var(--section-gap-l) var(--section-gap); }
-.work__head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-xl); flex-wrap: wrap; margin-bottom: var(--space-xl); }
-.work__head h2 { flex: 0 1 auto; }
-.work__sub { padding-bottom: var(--space-xs); font-size: var(--text-lead); line-height: 1.4; color: var(--color-ink-2); }
-.plates { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-2xl); align-items: start; }
-.plate { margin: 0; min-width: 0; }
-.plate--a { grid-column: 1 / span 8; }
-.plate--b { grid-column: 9 / span 4; }
-.plate--c { grid-column: 1 / span 4; }
-.plate--d { grid-column: 5 / span 8; }
-.plate__img { aspect-ratio: 3 / 2; background: var(--color-paper-3); }
-.plate--b .plate__img, .plate--c .plate__img { aspect-ratio: 3 / 4; }
-.plate__cap { margin-top: var(--space-md); padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
-.plate__no { display: block; font-size: var(--text-sm); line-height: 1.4; color: var(--color-muted); }
-.plate h3 { margin-top: var(--space-3xs); font-size: var(--text-title); line-height: 1.15; }
-.plate__cap p { margin-top: var(--space-xs); max-width: 44ch; font-size: var(--text-md); line-height: 1.55; color: var(--color-ink-2); }
-.notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-md); margin: 0 0 var(--space-2xl); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
-.notes p { max-width: 52ch; font-size: var(--text-sm); line-height: 1.6; color: var(--color-muted); }
-
-.about { padding-block: 0 var(--section-gap-s); }
-.about__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-2xl); align-items: start; }
-.about__col { grid-column: 1 / span 6; min-width: 0; }
-.about__body { margin-top: var(--space-lg); max-width: 46ch; font-size: var(--text-lg); line-height: 1.5; color: var(--color-ink-2); }
-.about__skills { margin-top: var(--space-lg); padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-md); line-height: 1.5; color: var(--color-ink-2); }
-.principles { grid-column: 7 / span 6; margin: 0; padding: 0; list-style: none; min-width: 0; }
-.principles li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); align-items: baseline; column-gap: var(--space-md); padding-block: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
-.principles li:last-child { border-bottom: var(--rule-hair) solid var(--color-rule); }
-.principles__n { font-size: var(--text-sm); line-height: 1.4; color: var(--color-muted); }
-.principles__t { font-family: var(--font-display); font-weight: 400; font-size: var(--text-2xl); line-height: 1.1; letter-spacing: var(--tracking-display); text-transform: uppercase; color: var(--color-ink); }
-
-.services { padding-block: 0 var(--section-gap); }
-.services h2 { margin-bottom: var(--space-2xl); }
-.services__set { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); }
-.service { grid-column: span 4; min-width: 0; padding-left: var(--space-lg); border-left: var(--rule-hair) solid var(--color-rule); }
-.service:first-child { grid-column: 1 / span 4; padding-left: 0; border-left: 0; }
-.service h3 { font-size: var(--text-2xl); line-height: 1.05; }
-.service p { margin-top: var(--space-md); max-width: 32ch; font-size: var(--text-lg); line-height: 1.45; color: var(--color-ink-2); }
-
-.process { padding-block: 0; }
-.process h2 { margin-bottom: var(--space-2xl); }
-.steps { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); margin: 0; padding: var(--space-xl) 0 0; list-style: none; border-top: var(--rule-hair) solid var(--color-rule); }
-.step { grid-column: span 3; min-width: 0; padding-left: var(--space-lg); border-left: var(--rule-hair) solid var(--color-rule); }
-.step:first-child { grid-column: 1 / span 3; padding-left: 0; border-left: 0; }
-.step__n { display: block; font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-display-s); line-height: 1; letter-spacing: var(--tracking-display); color: var(--color-ink); }
-.step h3 { margin-top: var(--space-xs); font-size: var(--text-2xl); line-height: 1.05; }
-.step p { margin-top: var(--space-sm); max-width: 30ch; font-size: var(--text-md); line-height: 1.55; color: var(--color-ink-2); }
-
-.close { padding-block: var(--section-gap-s) var(--section-gap); background: var(--color-paper-2); }
-.close__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); }
-.close h2 { grid-column: 1 / -1; max-width: 20ch; font-size: var(--text-display); line-height: 1; }
-.close__body { grid-column: 1 / span 6; min-width: 0; }
-.close__body .lead { max-width: 46ch; font-weight: 300; color: var(--color-ink); }
-.close__note { margin-top: var(--space-md); max-width: 56ch; font-size: var(--text-sm); line-height: 1.6; color: var(--color-muted); }
-
-.foot { padding-block: var(--space-lg) var(--space-2xl); }
-.foot__statement { max-width: 16ch; font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-display-s); line-height: 1.02; letter-spacing: var(--tracking-display); text-transform: uppercase; color: var(--color-ink); }
-.foot__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); flex-wrap: wrap; margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
-.foot__copy { font-size: var(--text-sm); line-height: 1.5; color: var(--color-ink-2); }
-.foot__nav { display: flex; flex-wrap: wrap; gap: var(--space-md) var(--space-lg); }
-.foot__nav a { font-size: var(--text-sm); color: var(--color-ink-2); text-decoration: none; white-space: nowrap; }
-.foot__nav a:hover { color: var(--color-ink); text-decoration: underline; text-decoration-thickness: var(--rule-hair); text-underline-offset: 0.18em; }
-.foot__nav a:active { color: var(--color-accent); }
-.foot__credits { margin-top: var(--space-md); font-size: var(--text-xs); line-height: 1.7; color: var(--color-muted); }
-.foot__credits a { color: var(--color-muted); text-decoration: underline; }
-.foot__credits a:hover { color: var(--color-ink); }
-.foot__credits a:active { color: var(--color-ink); }
-
-.site-nav a, .wordmark, .foot__nav a, .foot__credits a, .btn, .lang { transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
-@keyframes rise { from { opacity: 0; transform: translateY(var(--space-md)); } to { opacity: 1; transform: translateY(0); } }
-.hero h1 { animation: rise calc(var(--dur-long) * 2) var(--ease-out) both; }
-.hero__lead { animation: rise calc(var(--dur-long) * 2) var(--ease-out) calc(var(--dur-short) * 0.75) both; }
-.hero__actions { animation: rise calc(var(--dur-long) * 2) var(--ease-out) calc(var(--dur-short) * 1.4) both; }
-.js-reveal [data-reveal] { opacity: 0; transform: translateY(var(--space-lg)); transition: opacity calc(var(--dur-long) * 1.4) var(--ease-out), transform calc(var(--dur-long) * 1.4) var(--ease-out); }
-.js-reveal [data-reveal].is-in { opacity: 1; transform: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .hero h1, .hero__lead, .hero__actions { animation: none; }
-  .site-nav a, .wordmark, .foot__nav a, .foot__credits a, .btn, .lang { transition: none; }
-  .js-reveal [data-reveal] { opacity: 1; transform: none; transition: none; }
-}
-
-@media (max-width: 60rem) {
-  html { scroll-padding-top: var(--space-md); }
-  .site-head { position: static; }
-  .site-head__in { flex-wrap: wrap; gap: var(--space-xs) var(--space-md); min-height: 0; padding-block: var(--space-sm) var(--space-xs); }
-  .wordmark { font-size: var(--text-lg); }
-  .site-nav { order: 3; width: 100%; gap: var(--space-md); overflow-x: auto; }
-  .site-nav a { display: inline-flex; align-items: center; min-height: 44px; }
-  .hero { min-height: auto; padding-block: var(--space-3xl); }
-  .plates { grid-template-columns: minmax(0, 1fr); }
-  .plate--a, .plate--b, .plate--c, .plate--d { grid-column: 1 / -1; }
-  .plate__img, .plate--b .plate__img, .plate--c .plate__img { aspect-ratio: 3 / 2; }
-  .about__col, .principles { grid-column: 1 / -1; }
-  .services__set { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-lg); }
-  .service, .service:first-child { grid-column: 1 / -1; padding-left: 0; border-left: 0; padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
-  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .step, .step:first-child { grid-column: auto; padding-left: var(--space-lg); border-left: var(--rule-hair) solid var(--color-rule); }
-  .step:nth-child(odd) { padding-left: 0; border-left: 0; }
-  .close__body { grid-column: 1 / -1; }
-}
-@media (max-width: 40rem) {
-  .hero__actions { flex-direction: column; align-items: stretch; width: 100%; max-width: 22rem; }
-  .notes { grid-template-columns: minmax(0, 1fr); }
-  .steps { grid-template-columns: minmax(0, 1fr); }
-  .step, .step:first-child { grid-column: 1 / -1; padding-left: 0; border-left: 0; padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
-  .step:first-child { padding-top: 0; border-top: 0; }
-  .foot__row { flex-direction: column; align-items: flex-start; gap: var(--space-md); }
-}
-  </style>
-  <script>
-    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('js-reveal');
-    }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="./assets/work-gaming-1400.webp" fetchpriority="high">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./base.css">
+  <link rel="stylesheet" href="./site.css">
+  <link rel="stylesheet" href="./sections.css">
+  <link rel="stylesheet" href="./extras.css">
+  <link rel="stylesheet" href="./responsive.css">
 </head>
 <body>
-  <a class="skip" href="#main" data-i="skip">К содержанию</a>
-  <header class="site-head">
-    <div class="container site-head__in">
-      <a class="wordmark" href="#home" data-i="brand">FAQT Studio</a>
-      <nav class="site-nav" aria-label="Основная навигация" data-aria-i="navLabel">
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <a class="skip-link" href="#main" data-i="skip">К содержанию</a>
+
+  <header class="site-head" id="siteHead">
+    <nav class="nav" aria-label="Основная навигация" data-aria-i="navLabel">
+      <a class="brand" href="#home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8.5 5.4v13.2L19 12z" fill="currentColor"/></svg>
+        </span>
+        <span class="brand__name" data-i="brand">FAQT Studio</span>
+      </a>
+
+      <div class="nav__links" id="navLinks">
         <a href="#about" data-i="navAbout">Обо мне</a>
         <a href="#work" data-i="navWork">Работы</a>
         <a href="#services" data-i="navServices">Услуги</a>
         <a href="#contact" data-i="navContact">Связаться</a>
-      </nav>
-      <button class="lang" id="langBtn" type="button" aria-label="Switch to English">EN</button>
-    </div>
+      </div>
+
+      <div class="nav__actions">
+        <button class="lang-btn" id="langBtn" type="button" aria-label="Переключить на английский">EN</button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="Открыть меню">
+          <span></span><span></span>
+        </button>
+      </div>
+    </nav>
   </header>
 
   <main id="main">
-    <section class="hero grained" id="home" aria-labelledby="hero-title">
-      <div class="hero__gradient"></div>
-      <div class="container">
-        <div class="hero__in">
-          <h1 id="hero-title" data-i="heroTitle">МОНТАЖ,<br>КОТОРЫЙ<br>ЦЕПЛЯЕТ.</h1>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero__aura" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="kicker kicker--hero">
+            <span class="pulse" aria-hidden="true"></span>
+            <span data-i="heroKicker">Видеомонтаж · Motion · Sound</span>
+          </p>
+          <h1 id="hero-title" data-i="heroTitle">Монтаж,<br>который<br><span class="grad">цепляет.</span></h1>
           <p class="hero__lead" data-i="heroLead">Создаю динамичные видео с эффектами, выразительным ритмом и вниманием к деталям.</p>
           <div class="hero__actions">
-            <a class="btn btn--primary" href="#work" data-i="seeWork">Смотреть работы</a>
-            <a class="btn btn--quiet" href="#about" data-i="aboutMe">Обо мне</a>
+            <a class="btn btn--primary" href="#work">
+              <span data-i="seeWork">Смотреть работы</span>
+              <svg class="btn__ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#about"><span data-i="aboutMe">Обо мне</span></a>
+          </div>
+        </div>
+
+        <div class="hero__stage">
+          <div class="player" id="player" role="group" aria-roledescription="carousel" aria-label="Превью учебных работ" data-aria-i="reelLabel" data-spotlight>
+            <div class="player__top">
+              <span class="player__tag"><span class="player__dot" aria-hidden="true"></span><span data-i="previewLabel">Превью</span></span>
+              <span class="player__study"><span data-i="studyShot">Учебный кадр</span></span>
+              <span class="player__count"><b id="slideCurrent">01</b><span aria-hidden="true">/</span><span>04</span></span>
+            </div>
+
+            <div class="player__frame">
+              <article class="slide is-active" data-slide="0" aria-hidden="false">
+                <img src="./assets/work-gaming-1400.webp" srcset="./assets/work-gaming-800.webp 800w, ./assets/work-gaming-1400.webp 1400w" sizes="(min-width: 1040px) 540px, (min-width: 901px) 46vw, 92vw" width="1400" height="1400" alt="Чёрный аркадный джойстик с красно-белыми кнопками на тёмной панели" data-alt-i="altGaming" fetchpriority="high" decoding="async">
+                <div class="slide__shade" aria-hidden="true"></div>
+                <div class="slide__cap">
+                  <span class="slide__no" aria-hidden="true">01</span>
+                  <div class="slide__textwrap">
+                    <p class="slide__title" data-i="p1t">Gaming Edit</p>
+                    <p class="slide__text" data-i="p1">Динамичная нарезка, синхронизация с музыкой и эффекты.</p>
+                  </div>
+                </div>
+              </article>
+              <article class="slide" data-slide="1" aria-hidden="true">
+                <img src="./assets/work-podcast-1400.webp" srcset="./assets/work-podcast-800.webp 800w, ./assets/work-podcast-1400.webp 1400w" sizes="(min-width: 1040px) 540px, (min-width: 901px) 46vw, 92vw" width="1400" height="1867" alt="Динамический микрофон на стойке на фоне серого акустического поролона" data-alt-i="altPodcast" loading="lazy" decoding="async" style="object-position: 50% 36%">
+                <div class="slide__shade" aria-hidden="true"></div>
+                <div class="slide__cap">
+                  <span class="slide__no" aria-hidden="true">02</span>
+                  <div class="slide__textwrap">
+                    <p class="slide__title" data-i="p2t">Podcast Shorts</p>
+                    <p class="slide__text" data-i="p2">Монтаж речи, субтитры, акценты и ритм.</p>
+                  </div>
+                </div>
+              </article>
+              <article class="slide" data-slide="2" aria-hidden="true">
+                <img src="./assets/work-travel-1400.webp" srcset="./assets/work-travel-800.webp 800w, ./assets/work-travel-1400.webp 1400w" sizes="(min-width: 1040px) 540px, (min-width: 901px) 46vw, 92vw" width="1400" height="2100" alt="Два крошечных туриста на покрытом инеем хребте на фоне ясного неба" data-alt-i="altTravel" loading="lazy" decoding="async" style="object-position: 50% 32%">
+                <div class="slide__shade" aria-hidden="true"></div>
+                <div class="slide__cap">
+                  <span class="slide__no" aria-hidden="true">03</span>
+                  <div class="slide__textwrap">
+                    <p class="slide__title" data-i="p3t">Travel Edit</p>
+                    <p class="slide__text" data-i="p3">Атмосферные кадры, цвет и музыкальная история.</p>
+                  </div>
+                </div>
+              </article>
+              <article class="slide" data-slide="3" aria-hidden="true">
+                <img src="./assets/work-commercial-1400.webp" srcset="./assets/work-commercial-800.webp 800w, ./assets/work-commercial-1400.webp 1400w" sizes="(min-width: 1040px) 540px, (min-width: 901px) 46vw, 92vw" width="1400" height="1050" alt="Ребристый стеклянный флакон духов с чёрной крышкой на светлой деревянной полке" data-alt-i="altCommercial" loading="lazy" decoding="async" style="object-position: 50% 55%">
+                <div class="slide__shade" aria-hidden="true"></div>
+                <div class="slide__cap">
+                  <span class="slide__no" aria-hidden="true">04</span>
+                  <div class="slide__textwrap">
+                    <p class="slide__title" data-i="p4t">Commercial Concept</p>
+                    <p class="slide__text" data-i="p4">Концептуальный рекламный монтаж вымышленного продукта.</p>
+                  </div>
+                </div>
+              </article>
+
+              <div class="frame-hud" aria-hidden="true"><span>STUDY REEL</span><span>2026</span></div>
+              <span class="frame-corner frame-corner--tl" aria-hidden="true"></span>
+              <span class="frame-corner frame-corner--tr" aria-hidden="true"></span>
+              <span class="frame-corner frame-corner--bl" aria-hidden="true"></span>
+              <span class="frame-corner frame-corner--br" aria-hidden="true"></span>
+            </div>
+
+            <div class="player__foot">
+              <button class="icon-btn" id="reelToggle" type="button" aria-label="Пауза">
+                <svg class="icon-pause" viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="4" width="3.2" height="12" rx="1.2" fill="currentColor"/><rect x="11.8" y="4" width="3.2" height="12" rx="1.2" fill="currentColor"/></svg>
+                <svg class="icon-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.2v11.6L16 10z" fill="currentColor"/></svg>
+              </button>
+              <div class="timeline" role="group" aria-label="Кадры превью" data-aria-i="timelineLabel">
+                <button class="clip is-active" type="button" data-slide-to="0" aria-pressed="true" style="--w:1.5">
+                  <span class="clip__fill" aria-hidden="true"></span>
+                  <span class="clip__label"><span class="clip__num">01</span><span class="clip__name" data-i="p1t">Gaming Edit</span></span>
+                </button>
+                <button class="clip" type="button" data-slide-to="1" aria-pressed="false" style="--w:1.05">
+                  <span class="clip__fill" aria-hidden="true"></span>
+                  <span class="clip__label"><span class="clip__num">02</span><span class="clip__name" data-i="p2t">Podcast Shorts</span></span>
+                </button>
+                <button class="clip" type="button" data-slide-to="2" aria-pressed="false" style="--w:1.05">
+                  <span class="clip__fill" aria-hidden="true"></span>
+                  <span class="clip__label"><span class="clip__num">03</span><span class="clip__name" data-i="p3t">Travel Edit</span></span>
+                </button>
+                <button class="clip" type="button" data-slide-to="3" aria-pressed="false" style="--w:1.45">
+                  <span class="clip__fill" aria-hidden="true"></span>
+                  <span class="clip__label"><span class="clip__num">04</span><span class="clip__name" data-i="p4t">Commercial Concept</span></span>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="work" id="work" aria-labelledby="work-title">
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <div class="ticker__group" data-i="ticker"><span>Монтаж</span><i class="tick-dot"></i><span>Цветокоррекция</span><i class="tick-dot"></i><span>Звук</span><i class="tick-dot"></i><span>Динамика</span><i class="tick-dot"></i><span>Сторителлинг</span><i class="tick-dot"></i><span>Motion</span><i class="tick-dot"></i><span>DaVinci Resolve</span><i class="tick-dot"></i></div>
+        <div class="ticker__group" data-i="ticker"><span>Монтаж</span><i class="tick-dot"></i><span>Цветокоррекция</span><i class="tick-dot"></i><span>Звук</span><i class="tick-dot"></i><span>Динамика</span><i class="tick-dot"></i><span>Сторителлинг</span><i class="tick-dot"></i><span>Motion</span><i class="tick-dot"></i><span>DaVinci Resolve</span><i class="tick-dot"></i></div>
+      </div>
+    </div>
+
+    <section class="section work" id="work" aria-labelledby="work-title">
       <div class="container">
-        <div class="work__head" data-reveal>
-          <h2 id="work-title" data-i="workTitle">Избранные работы.</h2>
-          <p class="work__sub" data-i="workSub">Учебные и личные проекты</p>
+        <div class="sec-head reveal">
+          <div class="sec-head__main">
+            <p class="kicker"><span class="kicker__n" aria-hidden="true">01</span><span data-i="workKicker">Портфолио</span></p>
+            <h2 id="work-title" data-i="workTitle">Избранные<br><span class="grad">работы.</span></h2>
+          </div>
+          <p class="sec-head__aside" data-i="workSub">Учебные и личные проекты</p>
         </div>
-        <div class="notes" data-reveal>
+
+        <div class="disclosure reveal" style="--d:.06s">
+          <span class="disclosure__dot" aria-hidden="true"></span>
           <p data-i="heroNote">Учебное портфолио. Примеры работ будут добавлены по мере создания.</p>
-          <p data-i="workNote">Это карточки-заготовки. Замени их своими видео, когда работы будут готовы. Не выдавай чужие ролики за свои.</p>
         </div>
-        <div class="plates">
-          <figure class="plate plate--a" data-reveal>
-            <div class="plate__img" data-slot="work-gaming" data-alt="Кадр для будущего ролика Gaming Edit" data-alt-i="altGaming">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Arcade_%288409657650%29.jpg/1280px-Arcade_%288409657650%29.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Arcade_%288409657650%29.jpg/960px-Arcade_%288409657650%29.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Arcade_%288409657650%29.jpg/1280px-Arcade_%288409657650%29.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Arcade_%288409657650%29.jpg/1920px-Arcade_%288409657650%29.jpg 1920w" sizes="(min-width: 90rem) 864px, (min-width: 60rem) 60vw, 100vw" width="2448" height="2448" loading="lazy" decoding="async" alt="Чёрный аркадный джойстик с красно-белыми кнопками на тёмной панели" style="object-position: 35% 50%">
-            </div>
-            <figcaption class="plate__cap">
-              <span class="plate__no num">01</span>
-              <h3 data-i="p1t">Gaming Edit</h3>
-              <p data-i="p1">Динамичная нарезка, синхронизация с музыкой и эффекты.</p>
-            </figcaption>
-          </figure>
-          <figure class="plate plate--b" data-reveal>
-            <div class="plate__img" data-slot="work-podcast" data-alt="Кадр для будущего ролика Podcast Shorts" data-alt-i="altPodcast">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Shure_SM7.jpg/1280px-Shure_SM7.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Shure_SM7.jpg/960px-Shure_SM7.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Shure_SM7.jpg/1280px-Shure_SM7.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Shure_SM7.jpg/1920px-Shure_SM7.jpg 1920w" sizes="(min-width: 90rem) 416px, (min-width: 60rem) 29vw, 100vw" width="3024" height="4032" loading="lazy" decoding="async" alt="Динамический микрофон на стойке на фоне серого акустического поролона" style="object-position: 50% 45%">
-            </div>
-            <figcaption class="plate__cap">
-              <span class="plate__no num">02</span>
-              <h3 data-i="p2t">Podcast Shorts</h3>
-              <p data-i="p2">Монтаж речи, субтитры, акценты и ритм.</p>
-            </figcaption>
-          </figure>
-          <figure class="plate plate--c" data-reveal>
-            <div class="plate__img" data-slot="work-travel" data-alt="Кадр для будущего ролика Travel Edit" data-alt-i="altTravel">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Hiking_Parumba%2C_half-winter_half-autumn%2C_November_2020_01.jpg/1280px-Hiking_Parumba%2C_half-winter_half-autumn%2C_November_2020_01.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Hiking_Parumba%2C_half-winter_half-autumn%2C_November_2020_01.jpg/960px-Hiking_Parumba%2C_half-winter_half-autumn%2C_November_2020_01.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Hiking_Parumba%2C_half-winter_half-autumn%2C_November_2020_01.jpg/1280px-Hiking_Parumba%2C_half-winter_half-autumn%2C_November_2020_01.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Hiking_Parumba%2C_half-winter_half-autumn%2C_November_2020_01.jpg/1920px-Hiking_Parumba%2C_half-winter_half-autumn%2C_November_2020_01.jpg 1920w" sizes="(min-width: 90rem) 416px, (min-width: 60rem) 29vw, 100vw" width="3655" height="5482" loading="lazy" decoding="async" alt="Два крошечных туриста на покрытом инеем хребте на фоне ясного неба" style="object-position: 62% 35%">
-            </div>
-            <figcaption class="plate__cap">
-              <span class="plate__no num">03</span>
-              <h3 data-i="p3t">Travel Edit</h3>
-              <p data-i="p3">Атмосферные кадры, цвет и музыкальная история.</p>
-            </figcaption>
-          </figure>
-          <figure class="plate plate--d" data-reveal>
-            <div class="plate__img" data-slot="work-commercial" data-alt="Кадр для будущего ролика Commercial Concept" data-alt-i="altCommercial">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Perfume_glass_bottle.jpg/1280px-Perfume_glass_bottle.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Perfume_glass_bottle.jpg/960px-Perfume_glass_bottle.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Perfume_glass_bottle.jpg/1280px-Perfume_glass_bottle.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Perfume_glass_bottle.jpg/1920px-Perfume_glass_bottle.jpg 1920w" sizes="(min-width: 90rem) 864px, (min-width: 60rem) 60vw, 100vw" width="3648" height="2736" loading="lazy" decoding="async" alt="Ребристый стеклянный флакон духов с чёрной крышкой на светлой деревянной полке">
-            </div>
-            <figcaption class="plate__cap">
-              <span class="plate__no num">04</span>
-              <h3 data-i="p4t">Commercial Concept</h3>
-              <p data-i="p4">Концептуальный рекламный монтаж вымышленного продукта.</p>
-            </figcaption>
-          </figure>
+
+        <div class="works-grid">
+          <div class="works-row works-row--tall">
+            <article class="work-card work-card--wide reveal" style="--d:.04s">
+              <img class="work-card__img" src="./assets/work-gaming-1400.webp" srcset="./assets/work-gaming-800.webp 800w, ./assets/work-gaming-1400.webp 1400w" sizes="(min-width: 961px) 700px, 100vw" width="1400" height="1400" alt="Чёрный аркадный джойстик с красно-белыми кнопками на тёмной панели" data-alt-i="altGaming" loading="lazy" decoding="async" style="object-position: 50% 48%">
+              <div class="work-card__shade" aria-hidden="true"></div>
+              <div class="work-card__top">
+                <span class="chip"><span class="chip__dot" aria-hidden="true"></span><span data-i="studyShot">Учебный кадр</span></span>
+                <span class="work-card__num" aria-hidden="true">01</span>
+              </div>
+              <div class="work-card__body">
+                <div class="work-card__text">
+                  <h3 id="work-title-1" data-i="p1t">Gaming Edit</h3>
+                  <p data-i="p1">Динамичная нарезка, синхронизация с музыкой и эффекты.</p>
+                </div>
+                <span class="work-card__play" aria-hidden="true">
+                  <svg viewBox="0 0 20 20"><path d="M7 4.8v10.4L16 10z" fill="currentColor"/></svg>
+                </span>
+              </div>
+              <button class="work-card__open" type="button" data-work="1" aria-labelledby="work-title-1"><span class="sr-only" data-i="workOpen">Открыть превью</span></button>
+            </article>
+
+            <article class="work-card work-card--narrow reveal" style="--d:.1s">
+              <img class="work-card__img" src="./assets/work-podcast-1400.webp" srcset="./assets/work-podcast-800.webp 800w, ./assets/work-podcast-1400.webp 1400w" sizes="(min-width: 961px) 490px, 100vw" width="1400" height="1867" alt="Динамический микрофон на стойке на фоне серого акустического поролона" data-alt-i="altPodcast" loading="lazy" decoding="async" style="object-position: 50% 36%">
+              <div class="work-card__shade" aria-hidden="true"></div>
+              <div class="work-card__top">
+                <span class="chip"><span class="chip__dot" aria-hidden="true"></span><span data-i="studyShot">Учебный кадр</span></span>
+                <span class="work-card__num" aria-hidden="true">02</span>
+              </div>
+              <div class="work-card__body">
+                <div class="work-card__text">
+                  <h3 id="work-title-2" data-i="p2t">Podcast Shorts</h3>
+                  <p data-i="p2">Монтаж речи, субтитры, акценты и ритм.</p>
+                </div>
+                <span class="work-card__play" aria-hidden="true">
+                  <svg viewBox="0 0 20 20"><path d="M7 4.8v10.4L16 10z" fill="currentColor"/></svg>
+                </span>
+              </div>
+              <button class="work-card__open" type="button" data-work="2" aria-labelledby="work-title-2"><span class="sr-only" data-i="workOpen">Открыть превью</span></button>
+            </article>
+          </div>
+
+          <div class="works-row works-row--short">
+            <article class="work-card work-card--narrow reveal" style="--d:.04s">
+              <img class="work-card__img" src="./assets/work-travel-1400.webp" srcset="./assets/work-travel-800.webp 800w, ./assets/work-travel-1400.webp 1400w" sizes="(min-width: 961px) 490px, 100vw" width="1400" height="2100" alt="Два крошечных туриста на покрытом инеем хребте на фоне ясного неба" data-alt-i="altTravel" loading="lazy" decoding="async" style="object-position: 50% 30%">
+              <div class="work-card__shade" aria-hidden="true"></div>
+              <div class="work-card__top">
+                <span class="chip"><span class="chip__dot" aria-hidden="true"></span><span data-i="studyShot">Учебный кадр</span></span>
+                <span class="work-card__num" aria-hidden="true">03</span>
+              </div>
+              <div class="work-card__body">
+                <div class="work-card__text">
+                  <h3 id="work-title-3" data-i="p3t">Travel Edit</h3>
+                  <p data-i="p3">Атмосферные кадры, цвет и музыкальная история.</p>
+                </div>
+                <span class="work-card__play" aria-hidden="true">
+                  <svg viewBox="0 0 20 20"><path d="M7 4.8v10.4L16 10z" fill="currentColor"/></svg>
+                </span>
+              </div>
+              <button class="work-card__open" type="button" data-work="3" aria-labelledby="work-title-3"><span class="sr-only" data-i="workOpen">Открыть превью</span></button>
+            </article>
+
+            <article class="work-card work-card--wide reveal" style="--d:.1s">
+              <img class="work-card__img" src="./assets/work-commercial-1400.webp" srcset="./assets/work-commercial-800.webp 800w, ./assets/work-commercial-1400.webp 1400w" sizes="(min-width: 961px) 700px, 100vw" width="1400" height="1050" alt="Ребристый стеклянный флакон духов с чёрной крышкой на светлой деревянной полке" data-alt-i="altCommercial" loading="lazy" decoding="async" style="object-position: 50% 55%">
+              <div class="work-card__shade" aria-hidden="true"></div>
+              <div class="work-card__top">
+                <span class="chip"><span class="chip__dot" aria-hidden="true"></span><span data-i="studyShot">Учебный кадр</span></span>
+                <span class="work-card__num" aria-hidden="true">04</span>
+              </div>
+              <div class="work-card__body">
+                <div class="work-card__text">
+                  <h3 id="work-title-4" data-i="p4t">Commercial Concept</h3>
+                  <p data-i="p4">Концептуальный рекламный монтаж вымышленного продукта.</p>
+                </div>
+                <span class="work-card__play" aria-hidden="true">
+                  <svg viewBox="0 0 20 20"><path d="M7 4.8v10.4L16 10z" fill="currentColor"/></svg>
+                </span>
+              </div>
+              <button class="work-card__open" type="button" data-work="4" aria-labelledby="work-title-4"><span class="sr-only" data-i="workOpen">Открыть превью</span></button>
+            </article>
+          </div>
         </div>
+
+        <p class="works-note reveal" data-i="workNote">Это карточки-заготовки. Замени их своими видео, когда работы будут готовы. Не выдавай чужие ролики за свои.</p>
       </div>
     </section>
-    <section class="about" id="about" aria-labelledby="about-title">
+
+    <section class="section about" id="about" aria-labelledby="about-title">
       <div class="container about__grid">
-        <div class="about__col" data-reveal>
-          <h2 id="about-title" data-i="aboutTitle">Привет, я начинающий видеомонтажёр.</h2>
+        <div class="about__copy reveal">
+          <p class="kicker"><span class="kicker__n" aria-hidden="true">02</span><span data-i="aboutKicker">Обо мне</span></p>
+          <h2 id="about-title" data-i="aboutTitle">Привет, я<br>начинающий<br><span class="grad">видеомонтажёр.</span></h2>
           <p class="about__body" data-i="aboutText">Я начинающий видеомонтажёр. Изучаю DaVinci Resolve и создаю динамичные ролики для разных форматов: от коротких вертикальных видео до игровых и рекламных монтажей. Здесь я собираю учебные и личные проекты, показываю свой прогресс и подход к монтажу.</p>
-          <p class="about__skills" data-i="tags">DaVinci Resolve, Short-form, Sound Design, Color Grading, Motion</p>
+          <div class="chips" data-i="tags"><span class="chip">DaVinci Resolve</span><span class="chip">Short-form</span><span class="chip">Sound Design</span><span class="chip">Color Grading</span><span class="chip">Motion</span></div>
         </div>
-        <ol class="principles">
-          <li data-reveal><span class="principles__n num">01</span><span class="principles__t" data-i="stat1">Динамичный монтаж</span></li>
-          <li data-reveal><span class="principles__n num">02</span><span class="principles__t" data-i="stat2">Разные форматы</span></li>
-          <li data-reveal><span class="principles__n num">03</span><span class="principles__t" data-i="stat3">Внимание к звуку</span></li>
-          <li data-reveal><span class="principles__n num">04</span><span class="principles__t" data-i="stat4">Постоянное развитие</span></li>
-        </ol>
-      </div>
-    </section>
 
-    <section class="services" id="services" aria-labelledby="services-title">
-      <div class="container">
-        <h2 id="services-title" data-i="servicesTitle" data-reveal>Форматы и навыки.</h2>
-        <div class="services__set">
-          <div class="service" data-reveal>
-            <h3 data-i="s1t">Shorts &amp; Reels</h3>
-            <p data-i="s1">Вертикальные ролики, динамичные склейки и субтитры.</p>
-          </div>
-          <div class="service" data-reveal>
-            <h3 data-i="s2t">Gaming Edits</h3>
-            <p data-i="s2">Игровые нарезки, ритм, эффекты и звуковые акценты.</p>
-          </div>
-          <div class="service" data-reveal>
-            <h3 data-i="s3t">Video Effects</h3>
-            <p data-i="s3">Переходы, базовая анимация, цветокоррекция и звук.</p>
-          </div>
+        <div class="about__cards">
+          <article class="principle reveal" style="--d:.04s" data-spotlight>
+            <div class="principle__top">
+              <span class="principle__n" aria-hidden="true">01</span>
+              <svg class="principle__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 4.5 14H11l-1 7.5L19.5 10H13l1-7.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            </div>
+            <p class="principle__t" data-i="stat1">Динамичный монтаж</p>
+          </article>
+          <article class="principle reveal" style="--d:.1s" data-spotlight>
+            <div class="principle__top">
+              <span class="principle__n" aria-hidden="true">02</span>
+              <svg class="principle__ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6.5" width="12.5" height="12.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 3.5H18a2.5 2.5 0 0 1 2.5 2.5v9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <p class="principle__t" data-i="stat2">Разные форматы</p>
+          </article>
+          <article class="principle reveal" style="--d:.16s" data-spotlight>
+            <div class="principle__top">
+              <span class="principle__n" aria-hidden="true">03</span>
+              <svg class="principle__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6.5v11M12 3.5v17M16 7v10M20 10v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <p class="principle__t" data-i="stat3">Внимание к звуку</p>
+          </article>
+          <article class="principle reveal" style="--d:.22s" data-spotlight>
+            <div class="principle__top">
+              <span class="principle__n" aria-hidden="true">04</span>
+              <svg class="principle__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18.5 9.8 12.5l4.1 4L20.5 8.5M15.5 8.5h5v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <p class="principle__t" data-i="stat4">Постоянное развитие</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="process" aria-labelledby="process-title">
+    <section class="section services" id="services" aria-labelledby="services-title">
       <div class="container">
-        <h2 id="process-title" data-i="processTitle" data-reveal>От идеи до результата.</h2>
-        <ol class="steps">
-          <li class="step" data-reveal>
-            <span class="step__n num">01</span>
-            <h3 data-i="step1">Задача</h3>
-            <p data-i="step1d">Понимаю цель и формат ролика.</p>
-          </li>
-          <li class="step" data-reveal>
-            <span class="step__n num">02</span>
-            <h3 data-i="step2">Монтаж</h3>
-            <p data-i="step2d">Собираю историю и выстраиваю ритм.</p>
-          </li>
-          <li class="step" data-reveal>
-            <span class="step__n num">03</span>
-            <h3 data-i="step3">Детали</h3>
-            <p data-i="step3d">Добавляю звук, текст и эффекты.</p>
-          </li>
-          <li class="step" data-reveal>
-            <span class="step__n num">04</span>
-            <h3 data-i="step4">Экспорт</h3>
-            <p data-i="step4d">Проверяю качество и готовлю файл.</p>
-          </li>
-        </ol>
+        <div class="sec-head reveal">
+          <div class="sec-head__main">
+            <p class="kicker"><span class="kicker__n" aria-hidden="true">03</span><span data-i="servicesKicker">Что я делаю</span></p>
+            <h2 id="services-title" data-i="servicesTitle">Форматы и<br><span class="grad">навыки.</span></h2>
+          </div>
+          <p class="sec-head__aside" data-i="servicesSub">От вертикальных роликов до игровых нарезок и рекламных концептов.</p>
+        </div>
+
+        <div class="services__grid">
+          <article class="service service--wide reveal" style="--d:.04s" data-spotlight>
+            <div class="service__aura" aria-hidden="true"></div>
+            <div class="service__top">
+              <span class="service__ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 9.2v5.6l4.2-2.8z" fill="currentColor"/><path d="M10.5 18.7h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+              <span class="service__n" aria-hidden="true">01</span>
+            </div>
+            <div class="service__body">
+              <h3 data-i="s1t">Shorts &amp; Reels</h3>
+              <p data-i="s1">Вертикальные ролики, динамичные склейки и субтитры.</p>
+            </div>
+          </article>
+
+          <article class="service reveal" style="--d:.1s" data-spotlight>
+            <div class="service__top">
+              <span class="service__ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M7.2 7.5h9.6a4.2 4.2 0 0 1 4.2 4.2v.8a4.2 4.2 0 0 1-4.2 4.2H7.2A4.2 4.2 0 0 1 3 12.5v-.8a4.2 4.2 0 0 1 4.2-4.2z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 10.2v4.6M5.2 12.5h4.6M15.4 11.2h.01M17.8 13.8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8.5 4.5 7.5 7.5M15.5 4.5l1 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+              <span class="service__n" aria-hidden="true">02</span>
+            </div>
+            <div class="service__body">
+              <h3 data-i="s2t">Gaming Edits</h3>
+              <p data-i="s2">Игровые нарезки, ритм, эффекты и звуковые акценты.</p>
+            </div>
+          </article>
+
+          <article class="service reveal" style="--d:.16s" data-spotlight>
+            <div class="service__top">
+              <span class="service__ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M11 3.5 12.7 8.3 17.5 10l-4.8 1.7L11 16.5 9.3 11.7 4.5 10l4.8-1.7L11 3.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z" fill="currentColor"/><path d="M4.5 16.5v3M3 18h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+              <span class="service__n" aria-hidden="true">03</span>
+            </div>
+            <div class="service__body">
+              <h3 data-i="s3t">Video Effects</h3>
+              <p data-i="s3">Переходы, базовая анимация, цветокоррекция и звук.</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="close grained" id="contact" aria-labelledby="contact-title">
-      <div class="container close__in">
-        <h2 id="contact-title" data-i="contactTitle" data-reveal>Есть идея для видео?</h2>
-        <div class="close__body" data-reveal>
-          <p class="lead" data-i="contactText">Раздел для рабочих контактов будет добавлен после согласования безопасного способа связи с родителями.</p>
-          <p class="close__note" data-i="contactNote">Не публикуй домашний адрес, личный номер, документы или личные аккаунты. Для будущих заказов используй отдельный рабочий контакт с участием родителя или законного представителя.</p>
+    <section class="section process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="sec-head sec-head--single reveal">
+          <div class="sec-head__main">
+            <p class="kicker"><span class="kicker__n" aria-hidden="true">04</span><span data-i="processKicker">Процесс</span></p>
+            <h2 id="process-title" data-i="processTitle">От идеи<br>до <span class="grad">результата.</span></h2>
+          </div>
+        </div>
+
+        <div class="flow" id="flow">
+          <div class="flow__rail" aria-hidden="true"><span class="flow__progress" id="processProgress"></span></div>
+          <ol class="steps">
+            <li class="step reveal" style="--d:.02s">
+              <span class="step__marker" aria-hidden="true"></span>
+              <span class="step__num" aria-hidden="true">01</span>
+              <h3 data-i="step1">Задача</h3>
+              <p data-i="step1d">Понимаю цель и формат ролика.</p>
+            </li>
+            <li class="step reveal" style="--d:.08s">
+              <span class="step__marker" aria-hidden="true"></span>
+              <span class="step__num" aria-hidden="true">02</span>
+              <h3 data-i="step2">Монтаж</h3>
+              <p data-i="step2d">Собираю историю и выстраиваю ритм.</p>
+            </li>
+            <li class="step reveal" style="--d:.14s">
+              <span class="step__marker" aria-hidden="true"></span>
+              <span class="step__num" aria-hidden="true">03</span>
+              <h3 data-i="step3">Детали</h3>
+              <p data-i="step3d">Добавляю звук, текст и эффекты.</p>
+            </li>
+            <li class="step reveal" style="--d:.2s">
+              <span class="step__marker" aria-hidden="true"></span>
+              <span class="step__num" aria-hidden="true">04</span>
+              <h3 data-i="step4">Экспорт</h3>
+              <p data-i="step4d">Проверяю качество и готовлю файл.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact__panel reveal" data-spotlight>
+          <div class="contact__aura" aria-hidden="true"></div>
+          <div class="contact__inner">
+            <p class="kicker"><span class="kicker__n" aria-hidden="true">05</span><span data-i="contactKicker">Контакты</span></p>
+            <h2 id="contact-title" data-i="contactTitle">Есть идея<br><span class="grad">для видео?</span></h2>
+            <p class="contact__lead" data-i="contactText">Раздел для рабочих контактов будет добавлен после согласования безопасного способа связи с родителями.</p>
+            <div class="contact__slot">
+              <span class="contact__slot-dot" aria-hidden="true"></span>
+              <span data-i="contactSlot">Рабочий контакт появится здесь</span>
+            </div>
+            <p class="contact__note" data-i="contactNote">Не публикуй домашний адрес, личный номер, документы или личные аккаунты. Для будущих заказов используй отдельный рабочий контакт с участием родителя или законного представителя.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -425,19 +435,51 @@ h3 { font-weight: 400; }
 
   <footer class="foot">
     <div class="container">
-      <p class="foot__statement" data-i="footerStatement" data-reveal>Учебное портфолио видеомонтажёра.</p>
-      <div class="foot__row" data-reveal>
-        <p class="foot__copy">© <span id="year"></span> <span data-i="brand">FAQT Studio</span></p>
-        <nav class="foot__nav" aria-label="Разделы сайта" data-aria-i="footNavLabel">
-          <a href="#about" data-i="navAbout">Обо мне</a>
-          <a href="#work" data-i="navWork">Работы</a>
-          <a href="#services" data-i="navServices">Услуги</a>
-          <a href="#contact" data-i="navContact">Связаться</a>
-        </nav>
+      <div class="foot__top reveal">
+        <div class="foot__intro">
+          <p class="foot__statement" data-i="footerStatement">Учебное портфолио<br><span class="grad">видеомонтажёра.</span></p>
+          <p class="foot__copy">© <span id="year"></span> <span data-i="brand">FAQT Studio</span></p>
+        </div>
+        <div class="foot__side">
+          <nav class="foot__nav" aria-label="Разделы сайта" data-aria-i="footNavLabel">
+            <a href="#about" data-i="navAbout">Обо мне</a>
+            <a href="#work" data-i="navWork">Работы</a>
+            <a href="#services" data-i="navServices">Услуги</a>
+            <a href="#contact" data-i="navContact">Связаться</a>
+          </nav>
+          <a class="to-top" href="#home">
+            <span data-i="backTop">Наверх</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
       </div>
-      <p class="foot__credits" data-i="footerCredits" data-reveal>Фотографии: <a href="https://commons.wikimedia.org/wiki/File:Arcade_(8409657650).jpg" rel="noopener">Faruk Ateş</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Shure_SM7.jpg" rel="noopener">The Midnite Wolf</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Hiking_Parumba,_half-winter_half-autumn,_November_2020_01.jpg" rel="noopener">Liridon</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Perfume_glass_bottle.jpg" rel="noopener">Santeri Viinamäki</a> (CC BY-SA 4.0).</p>
+
+      <div class="foot__mega" aria-hidden="true"><span>FAQT</span><span>STUDIO</span></div>
+
+      <div class="foot__bottom">
+        <p class="foot__credits" data-i="footerCredits">Фотографии: <a href="https://commons.wikimedia.org/wiki/File:Arcade_(8409657650).jpg" rel="noopener">Faruk Ateş</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Shure_SM7.jpg" rel="noopener">The Midnite Wolf</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Hiking_Parumba,_half-winter_half-autumn,_November_2020_01.jpg" rel="noopener">Liridon</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Perfume_glass_bottle.jpg" rel="noopener">Santeri Viinamäki</a> (CC BY-SA 4.0).</p>
+      </div>
     </div>
   </footer>
+
+  <dialog class="modal" id="workModal" aria-labelledby="modalTitle" aria-describedby="modalNote">
+    <div class="modal__card">
+      <button class="modal__close" id="modalClose" type="button" aria-label="Закрыть" data-aria-i="modalClose">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <div class="modal__media">
+        <img id="modalImg" src="./assets/work-gaming-1400.webp" alt="Чёрный аркадный джойстик с красно-белыми кнопками на тёмной панели" data-alt-i="altGaming" width="1400" height="1400">
+        <span class="chip modal__chip"><span class="chip__dot" aria-hidden="true"></span><span data-i="studyShot">Учебный кадр</span></span>
+      </div>
+      <div class="modal__body">
+        <p class="modal__num"><span id="modalNum">01</span><span aria-hidden="true">/</span><span>04</span></p>
+        <h3 id="modalTitle" data-i="p1t">Gaming Edit</h3>
+        <p class="modal__text" id="modalText" data-i="p1">Динамичная нарезка, синхронизация с музыкой и эффекты.</p>
+        <p class="modal__note" id="modalNote" data-i="modalNote">Это демо-кадр из фотобанка. Здесь появится ваш ролик после монтажа.</p>
+      </div>
+    </div>
+  </dialog>
+
   <script>
   const translations = {
     ru: {
@@ -449,12 +491,19 @@ h3 { font-weight: 400; }
       navWork: 'Работы',
       navServices: 'Услуги',
       navContact: 'Связаться',
-      heroTitle: 'МОНТАЖ,<br>КОТОРЫЙ<br>ЦЕПЛЯЕТ.',
+      heroKicker: 'Видеомонтаж · Motion · Sound',
+      heroTitle: 'Монтаж,<br>который<br><span class="grad">цепляет.</span>',
       heroLead: 'Создаю динамичные видео с эффектами, выразительным ритмом и вниманием к деталям.',
       seeWork: 'Смотреть работы',
       aboutMe: 'Обо мне',
-      workTitle: 'Избранные работы.',
-      workSub: 'Учебные и личные проекты',
+      previewLabel: 'Превью',
+      studyShot: 'Учебный кадр',
+      reelLabel: 'Превью учебных работ',
+      timelineLabel: 'Кадры превью',
+      playLabel: 'Запустить превью',
+      pauseLabel: 'Пауза',
+      menuOpen: 'Открыть меню',
+      menuClose: 'Закрыть меню',
       p1t: 'Gaming Edit',
       p1: 'Динамичная нарезка, синхронизация с музыкой и эффекты.',
       p2t: 'Podcast Shorts',
@@ -463,23 +512,36 @@ h3 { font-weight: 400; }
       p3: 'Атмосферные кадры, цвет и музыкальная история.',
       p4t: 'Commercial Concept',
       p4: 'Концептуальный рекламный монтаж вымышленного продукта.',
+      altGaming: 'Чёрный аркадный джойстик с красно-белыми кнопками на тёмной панели',
+      altPodcast: 'Динамический микрофон на стойке на фоне серого акустического поролона',
+      altTravel: 'Два крошечных туриста на покрытом инеем хребте на фоне ясного неба',
+      altCommercial: 'Ребристый стеклянный флакон духов с чёрной крышкой на светлой деревянной полке',
+      ticker: '<span>Монтаж</span><i class="tick-dot"></i><span>Цветокоррекция</span><i class="tick-dot"></i><span>Звук</span><i class="tick-dot"></i><span>Динамика</span><i class="tick-dot"></i><span>Сторителлинг</span><i class="tick-dot"></i><span>Motion</span><i class="tick-dot"></i><span>DaVinci Resolve</span><i class="tick-dot"></i>',
+      workKicker: 'Портфолио',
+      workTitle: 'Избранные<br><span class="grad">работы.</span>',
+      workSub: 'Учебные и личные проекты',
       heroNote: 'Учебное портфолио. Примеры работ будут добавлены по мере создания.',
+      workOpen: 'Открыть превью',
       workNote: 'Это карточки-заготовки. Замени их своими видео, когда работы будут готовы. Не выдавай чужие ролики за свои.',
-      aboutTitle: 'Привет, я начинающий видеомонтажёр.',
+      aboutKicker: 'Обо мне',
+      aboutTitle: 'Привет, я<br>начинающий<br><span class="grad">видеомонтажёр.</span>',
       aboutText: 'Я начинающий видеомонтажёр. Изучаю DaVinci Resolve и создаю динамичные ролики для разных форматов: от коротких вертикальных видео до игровых и рекламных монтажей. Здесь я собираю учебные и личные проекты, показываю свой прогресс и подход к монтажу.',
-      tags: 'DaVinci Resolve, Short-form, Sound Design, Color Grading, Motion',
+      tags: '<span class="chip">DaVinci Resolve</span><span class="chip">Short-form</span><span class="chip">Sound Design</span><span class="chip">Color Grading</span><span class="chip">Motion</span>',
       stat1: 'Динамичный монтаж',
       stat2: 'Разные форматы',
       stat3: 'Внимание к звуку',
       stat4: 'Постоянное развитие',
-      servicesTitle: 'Форматы и навыки.',
+      servicesKicker: 'Что я делаю',
+      servicesTitle: 'Форматы и<br><span class="grad">навыки.</span>',
+      servicesSub: 'От вертикальных роликов до игровых нарезок и рекламных концептов.',
       s1t: 'Shorts & Reels',
       s1: 'Вертикальные ролики, динамичные склейки и субтитры.',
       s2t: 'Gaming Edits',
       s2: 'Игровые нарезки, ритм, эффекты и звуковые акценты.',
       s3t: 'Video Effects',
       s3: 'Переходы, базовая анимация, цветокоррекция и звук.',
-      processTitle: 'От идеи до результата.',
+      processKicker: 'Процесс',
+      processTitle: 'От идеи<br>до <span class="grad">результата.</span>',
       step1: 'Задача',
       step1d: 'Понимаю цель и формат ролика.',
       step2: 'Монтаж',
@@ -488,15 +550,16 @@ h3 { font-weight: 400; }
       step3d: 'Добавляю звук, текст и эффекты.',
       step4: 'Экспорт',
       step4d: 'Проверяю качество и готовлю файл.',
-      contactTitle: 'Есть идея для видео?',
+      contactKicker: 'Контакты',
+      contactTitle: 'Есть идея<br><span class="grad">для видео?</span>',
       contactText: 'Раздел для рабочих контактов будет добавлен после согласования безопасного способа связи с родителями.',
+      contactSlot: 'Рабочий контакт появится здесь',
       contactNote: 'Не публикуй домашний адрес, личный номер, документы или личные аккаунты. Для будущих заказов используй отдельный рабочий контакт с участием родителя или законного представителя.',
-      altGaming: 'Чёрный аркадный джойстик с красно-белыми кнопками на тёмной панели',
-      altPodcast: 'Динамический микрофон на стойке на фоне серого акустического поролона',
-      altTravel: 'Два крошечных туриста на покрытом инеем хребте на фоне ясного неба',
-      altCommercial: 'Ребристый стеклянный флакон духов с чёрной крышкой на светлой деревянной полке',
-      footerStatement: 'Учебное портфолио видеомонтажёра.',
-      footerCredits: 'Фотографии: <a href="https://commons.wikimedia.org/wiki/File:Arcade_(8409657650).jpg" rel="noopener">Faruk Ateş</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Shure_SM7.jpg" rel="noopener">The Midnite Wolf</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Hiking_Parumba,_half-winter_half-autumn,_November_2020_01.jpg" rel="noopener">Liridon</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Perfume_glass_bottle.jpg" rel="noopener">Santeri Viinamäki</a> (CC BY-SA 4.0).'
+      footerStatement: 'Учебное портфолио<br><span class="grad">видеомонтажёра.</span>',
+      footerCredits: 'Фотографии: <a href="https://commons.wikimedia.org/wiki/File:Arcade_(8409657650).jpg" rel="noopener">Faruk Ateş</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Shure_SM7.jpg" rel="noopener">The Midnite Wolf</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Hiking_Parumba,_half-winter_half-autumn,_November_2020_01.jpg" rel="noopener">Liridon</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Perfume_glass_bottle.jpg" rel="noopener">Santeri Viinamäki</a> (CC BY-SA 4.0).',
+      backTop: 'Наверх',
+      modalNote: 'Это демо-кадр из фотобанка. Здесь появится ваш ролик после монтажа.',
+      modalClose: 'Закрыть'
     },
     en: {
       skip: 'Skip to content',
@@ -507,103 +570,381 @@ h3 { font-weight: 400; }
       navWork: 'Work',
       navServices: 'Services',
       navContact: 'Contact',
-      heroTitle: 'EDITING,<br>THAT<br>HOOKS.',
+      heroKicker: 'Video editing · Motion · Sound',
+      heroTitle: 'Editing<br>that<br><span class="grad">hooks.</span>',
       heroLead: 'I make dynamic videos with effects, expressive rhythm and close attention to detail.',
       seeWork: 'View work',
       aboutMe: 'About me',
-      workTitle: 'Selected work.',
-      workSub: 'Study and personal projects',
+      previewLabel: 'Preview',
+      studyShot: 'Study still',
+      reelLabel: 'Study work preview',
+      timelineLabel: 'Preview frames',
+      playLabel: 'Play preview',
+      pauseLabel: 'Pause',
+      menuOpen: 'Open menu',
+      menuClose: 'Close menu',
       p1t: 'Gaming Edit',
-      p1: 'Dynamic cuts, music sync and effects.',
+      p1: 'Dynamic cutting, music sync and effects.',
       p2t: 'Podcast Shorts',
-      p2: 'Speech editing, subtitles, emphasis and rhythm.',
+      p2: 'Editing speech, captions, emphasis and rhythm.',
       p3t: 'Travel Edit',
-      p3: 'Atmospheric shots, colour and a musical story.',
+      p3: 'Atmospheric shots, color and a musical story.',
       p4t: 'Commercial Concept',
-      p4: 'Conceptual commercial edit for a fictional product.',
-      heroNote: 'Study portfolio. Work samples will be added as they are made.',
-      workNote: 'These are starter cards. Replace them with your own videos once the work is ready. Never pass off clips made by others as your own.',
-      aboutTitle: 'Hi, I am a beginner video editor.',
-      aboutText: 'I am a beginner video editor. I am learning DaVinci Resolve and making dynamic videos for different formats, from short vertical clips to gaming and commercial edits. Here I collect study and personal projects, show my progress and share my approach to editing.',
-      tags: 'DaVinci Resolve, Short-form, Sound Design, Color Grading, Motion',
+      p4: 'A conceptual commercial edit for an imaginary product.',
+      altGaming: 'A black arcade joystick with red and white buttons on a dark panel',
+      altPodcast: 'A dynamic microphone on a stand against grey acoustic foam',
+      altTravel: 'Two tiny hikers on a frost-covered ridge under a clear sky',
+      altCommercial: 'A ribbed glass perfume bottle with a black cap on a light wooden shelf',
+      ticker: '<span>Editing</span><i class="tick-dot"></i><span>Color grading</span><i class="tick-dot"></i><span>Sound</span><i class="tick-dot"></i><span>Rhythm</span><i class="tick-dot"></i><span>Storytelling</span><i class="tick-dot"></i><span>Motion</span><i class="tick-dot"></i><span>DaVinci Resolve</span><i class="tick-dot"></i>',
+      workKicker: 'Portfolio',
+      workTitle: 'Selected<br><span class="grad">work.</span>',
+      workSub: 'Study and personal projects',
+      heroNote: 'A study portfolio. Sample work will be added as it is created.',
+      workOpen: 'Open preview',
+      workNote: 'These cards are placeholders. Replace them with your videos when the work is ready. Do not pass off other people’s videos as your own.',
+      aboutKicker: 'About me',
+      aboutTitle: 'Hi, I’m a<br>beginner<br><span class="grad">video editor.</span>',
+      aboutText: 'I am a beginner video editor. I am learning DaVinci Resolve and making dynamic videos for different formats: from short vertical clips to gaming and commercial edits. Here I collect study and personal projects, show my progress and my approach to editing.',
+      tags: '<span class="chip">DaVinci Resolve</span><span class="chip">Short-form</span><span class="chip">Sound Design</span><span class="chip">Color Grading</span><span class="chip">Motion</span>',
       stat1: 'Dynamic editing',
       stat2: 'Different formats',
       stat3: 'Attention to sound',
-      stat4: 'Constant progress',
-      servicesTitle: 'Formats and skills.',
+      stat4: 'Constant growth',
+      servicesKicker: 'What I do',
+      servicesTitle: 'Formats &<br><span class="grad">skills.</span>',
+      servicesSub: 'From vertical shorts to gaming cuts and commercial concepts.',
       s1t: 'Shorts & Reels',
-      s1: 'Vertical videos, dynamic cuts and subtitles.',
+      s1: 'Vertical videos, dynamic cuts and captions.',
       s2t: 'Gaming Edits',
-      s2: 'Gaming montages, rhythm, effects and sound accents.',
+      s2: 'Gaming highlights, rhythm, effects and sound accents.',
       s3t: 'Video Effects',
-      s3: 'Transitions, basic animation, colour correction and sound.',
-      processTitle: 'From idea to result.',
+      s3: 'Transitions, basic animation, color grading and sound.',
+      processKicker: 'Process',
+      processTitle: 'From idea<br>to <span class="grad">result.</span>',
       step1: 'Brief',
       step1d: 'I understand the goal and format of the video.',
-      step2: 'Editing',
+      step2: 'Edit',
       step2d: 'I build the story and shape the rhythm.',
       step3: 'Details',
       step3d: 'I add sound, text and effects.',
       step4: 'Export',
       step4d: 'I check the quality and prepare the file.',
-      contactTitle: 'Have a video idea?',
+      contactKicker: 'Contact',
+      contactTitle: 'Have a<br><span class="grad">video idea?</span>',
       contactText: 'A working contact section will be added after a safe way of getting in touch is agreed with parents.',
+      contactSlot: 'Work contact will appear here',
       contactNote: 'Do not publish your home address, personal phone number, documents or personal accounts. For future orders, use a separate work contact with a parent or legal guardian involved.',
-      altGaming: 'A black arcade joystick with red and white buttons on a dark panel',
-      altPodcast: 'A dynamic microphone on a stand against grey acoustic foam',
-      altTravel: 'Two tiny hikers on a frost-covered ridge under a clear sky',
-      altCommercial: 'A ribbed glass perfume bottle with a black cap on a light wooden shelf',
-      footerStatement: 'A study portfolio of a video editor.',
-      footerCredits: 'Photographs: <a href="https://commons.wikimedia.org/wiki/File:Arcade_(8409657650).jpg" rel="noopener">Faruk Ateş</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Shure_SM7.jpg" rel="noopener">The Midnite Wolf</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Hiking_Parumba,_half-winter_half-autumn,_November_2020_01.jpg" rel="noopener">Liridon</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Perfume_glass_bottle.jpg" rel="noopener">Santeri Viinamäki</a> (CC BY-SA 4.0).'
+      footerStatement: 'A study portfolio<br><span class="grad">of a video editor.</span>',
+      footerCredits: 'Photographs: <a href="https://commons.wikimedia.org/wiki/File:Arcade_(8409657650).jpg" rel="noopener">Faruk Ateş</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Shure_SM7.jpg" rel="noopener">The Midnite Wolf</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Hiking_Parumba,_half-winter_half-autumn,_November_2020_01.jpg" rel="noopener">Liridon</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Perfume_glass_bottle.jpg" rel="noopener">Santeri Viinamäki</a> (CC BY-SA 4.0).',
+      backTop: 'Back to top',
+      modalNote: 'This is a study still from a photo library. Your finished video will appear here.',
+      modalClose: 'Close'
     }
   };
+
   const root = document.documentElement;
   const langBtn = document.getElementById('langBtn');
-  let lang = 'ru';
+  const metaDesc = document.querySelector('meta[name="description"]');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const titles = {
-    ru: 'FAQT Studio: видеомонтаж и учебное портфолио',
-    en: 'FAQT Studio: video editing study portfolio'
+    ru: 'FAQT Studio: портфолио видеомонтажёра',
+    en: 'FAQT Studio: video editor portfolio'
   };
+  const descriptions = {
+    ru: 'Учебное портфолио начинающего видеомонтажёра FAQT Studio: динамичные ролики, короткие форматы, игровые нарезки, звук, цвет и эффекты.',
+    en: 'FAQT Studio is the study portfolio of a beginner video editor: dynamic videos, short-form clips, gaming edits, sound, color and effects.'
+  };
+  let lang = 'ru';
+
+  /* ——— header / mobile menu ——— */
+  const siteHead = document.getElementById('siteHead');
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  let menuOpen = false;
+
+  function setMenu(open) {
+    menuOpen = open;
+    document.body.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', translations[lang][open ? 'menuClose' : 'menuOpen']);
+  }
+
+  menuBtn.addEventListener('click', () => setMenu(!menuOpen));
+  navLinks.addEventListener('click', (event) => {
+    if (event.target.closest('a')) setMenu(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuOpen) {
+      setMenu(false);
+      menuBtn.focus();
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (menuOpen && window.innerWidth > 900) setMenu(false);
+  });
+
+  /* ——— hero reel ——— */
+  const player = document.getElementById('player');
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const clips = Array.from(document.querySelectorAll('.clip'));
+  const slideCurrent = document.getElementById('slideCurrent');
+  const reelToggle = document.getElementById('reelToggle');
+  let currentSlide = 0;
+  let reelPaused = false;
+
+  function updateReelLabel() {
+    reelToggle.setAttribute('aria-label', translations[lang][reelPaused ? 'playLabel' : 'pauseLabel']);
+  }
+
+  function goToSlide(index) {
+    currentSlide = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      const active = i === currentSlide;
+      slide.classList.toggle('is-active', active);
+      slide.setAttribute('aria-hidden', String(!active));
+    });
+    clips.forEach((clip, i) => {
+      const active = i === currentSlide;
+      clip.classList.toggle('is-active', active);
+      clip.setAttribute('aria-pressed', String(active));
+    });
+    slideCurrent.textContent = String(currentSlide + 1).padStart(2, '0');
+  }
+
+  clips.forEach((clip, i) => clip.addEventListener('click', () => goToSlide(i)));
+  reelToggle.addEventListener('click', () => {
+    reelPaused = !reelPaused;
+    player.classList.toggle('is-paused', reelPaused);
+    updateReelLabel();
+  });
+  clips.forEach((clip, i) => {
+    const fill = clip.querySelector('.clip__fill');
+    if (fill) fill.addEventListener('animationend', (event) => {
+      if (event.animationName === 'clipFill' && i === currentSlide && !reelPaused && !reduceMotion.matches) goToSlide(currentSlide + 1);
+    });
+  });
+  if (reduceMotion.matches) {
+    reelPaused = true;
+    player.classList.add('is-paused');
+  }
+  reduceMotion.addEventListener('change', () => {
+    if (reduceMotion.matches) {
+      reelPaused = true;
+      player.classList.add('is-paused');
+      updateReelLabel();
+    }
+  });
+
+  /* ——— work preview dialog ——— */
+  const modal = document.getElementById('workModal');
+  const modalImg = document.getElementById('modalImg');
+  const modalNum = document.getElementById('modalNum');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalText = document.getElementById('modalText');
+  const modalClose = document.getElementById('modalClose');
+  const worksData = {
+    1: { img: './assets/work-gaming-1400.webp', srcset: './assets/work-gaming-800.webp 800w, ./assets/work-gaming-1400.webp 1400w', width: 1400, height: 1400, pos: '50% 48%', num: '01', titleKey: 'p1t', textKey: 'p1', altKey: 'altGaming' },
+    2: { img: './assets/work-podcast-1400.webp', srcset: './assets/work-podcast-800.webp 800w, ./assets/work-podcast-1400.webp 1400w', width: 1400, height: 1867, pos: '50% 36%', num: '02', titleKey: 'p2t', textKey: 'p2', altKey: 'altPodcast' },
+    3: { img: './assets/work-travel-1400.webp', srcset: './assets/work-travel-800.webp 800w, ./assets/work-travel-1400.webp 1400w', width: 1400, height: 2100, pos: '50% 30%', num: '03', titleKey: 'p3t', textKey: 'p3', altKey: 'altTravel' },
+    4: { img: './assets/work-commercial-1400.webp', srcset: './assets/work-commercial-800.webp 800w, ./assets/work-commercial-1400.webp 1400w', width: 1400, height: 1050, pos: '50% 55%', num: '04', titleKey: 'p4t', textKey: 'p4', altKey: 'altCommercial' }
+  };
+  let currentWork = null;
+
+  function paintModal(workId) {
+    const item = worksData[workId];
+    if (!item) return;
+    modalImg.src = item.img;
+    modalImg.srcset = item.srcset;
+    modalImg.sizes = '(min-width: 900px) 540px, 92vw';
+    modalImg.width = item.width;
+    modalImg.height = item.height;
+    modalImg.style.objectPosition = item.pos;
+    modalImg.alt = translations[lang][item.altKey];
+    modalNum.textContent = item.num;
+    modalTitle.dataset.i = item.titleKey;
+    modalText.dataset.i = item.textKey;
+    modalTitle.innerHTML = translations[lang][item.titleKey];
+    modalText.innerHTML = translations[lang][item.textKey];
+  }
+
+  function openWork(workId, trigger) {
+    currentWork = workId;
+    paintModal(workId);
+    if (typeof modal.showModal === 'function') modal.showModal();
+    else modal.setAttribute('open', '');
+    root.classList.add('modal-open');
+    intOpener = trigger || null;
+  }
+
+  let intOpener = null;
+
+  function closeWork() {
+    if (modal.open) {
+      if (typeof modal.close === 'function') modal.close();
+      else {
+        modal.removeAttribute('open');
+        root.classList.remove('modal-open');
+      }
+    }
+    if (intOpener && typeof intOpener.focus === 'function') intOpener.focus();
+  }
+
+  document.querySelectorAll('[data-work]').forEach((button) => {
+    button.addEventListener('click', () => openWork(button.dataset.work, button));
+  });
+  modalClose.addEventListener('click', closeWork);
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) closeWork();
+  });
+  modal.addEventListener('close', () => {
+    root.classList.remove('modal-open');
+    currentWork = null;
+    if (intOpener && typeof intOpener.focus === 'function') intOpener.focus();
+    intOpener = null;
+  });
+
+  /* ——— language ——— */
   function applyLang(next) {
     lang = next;
     root.lang = lang;
     langBtn.textContent = lang === 'ru' ? 'EN' : 'RU';
-    langBtn.setAttribute('aria-label', lang === 'ru' ? 'Switch to English' : 'Переключить на русский');
+    langBtn.setAttribute('aria-label', lang === 'ru' ? 'Переключить на английский' : 'Switch to Russian');
+    const metaLocale = document.querySelector('meta[property="og:locale"]');
+    if (metaLocale) metaLocale.setAttribute('content', lang === 'ru' ? 'ru_RU' : 'en_US');
+    document.title = titles[lang];
+    if (metaDesc) metaDesc.setAttribute('content', descriptions[lang]);
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogTitle) ogTitle.setAttribute('content', titles[lang]);
+    if (ogDesc) ogDesc.setAttribute('content', descriptions[lang]);
+
     document.querySelectorAll('[data-i]').forEach((el) => {
       const value = translations[lang][el.dataset.i];
       if (value != null) el.innerHTML = value;
     });
-    document.querySelectorAll('[data-alt-i]').forEach((el) => {
-      const value = translations[lang][el.dataset.altI];
-      if (!value) return;
-      el.dataset.alt = value;
-      const img = el.querySelector('img');
-      if (img) img.alt = value;
-    });
     document.querySelectorAll('[data-aria-i]').forEach((el) => {
       const value = translations[lang][el.dataset.ariaI];
-      if (value) el.setAttribute('aria-label', value);
+      if (value != null) el.setAttribute('aria-label', value);
     });
-    document.title = titles[lang];
+    document.querySelectorAll('[data-alt-i]').forEach((el) => {
+      const value = translations[lang][el.dataset.altI];
+      if (value != null) el.setAttribute('alt', value);
+    });
+
+    menuBtn.setAttribute('aria-label', translations[lang][menuOpen ? 'menuClose' : 'menuOpen']);
+    updateReelLabel();
+    if (currentWork) paintModal(currentWork);
   }
+
   langBtn.addEventListener('click', () => applyLang(lang === 'ru' ? 'en' : 'ru'));
+
+  /* ——— year ——— */
   document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
-  <script>
-  (() => {
-    if (!document.documentElement.classList.contains('js-reveal')) return;
-    const items = document.querySelectorAll('[data-reveal]');
+
+  /* ——— pointer spotlight on cards ——— */
+  document.querySelectorAll('[data-spotlight]').forEach((card) => {
+    card.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'touch') return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', ((event.clientX - rect.left) / rect.width * 100).toFixed(1) + '%');
+      card.style.setProperty('--my', ((event.clientY - rect.top) / rect.height * 100).toFixed(1) + '%');
+    });
+  });
+
+  /* ——— reveal on scroll (content stays visible without JS or with reduced motion) ——— */
+  if ('IntersectionObserver' in window && !reduceMotion.matches) {
+    root.classList.add('js');
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-in');
-        io.unobserve(entry.target);
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
       });
-    }, { rootMargin: '0px 0px 0px 0px', threshold: 0.05 });
-    items.forEach((el) => io.observe(el));
-  })();
+    }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  }
+
+  /* ——— scroll chrome: header shrink, top progress, process rail ——— */
+  const scrollProgress = document.getElementById('scrollProgress');
+  const flow = document.getElementById('flow');
+  let scrollQueued = false;
+
+  function onScroll() {
+    scrollQueued = false;
+    const y = window.scrollY || window.pageYOffset || 0;
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    if (scrollProgress) scrollProgress.style.transform = 'scaleX(' + Math.min(1, Math.max(0, y / max)).toFixed(4) + ')';
+    if (siteHead) siteHead.classList.toggle('is-scrolled', y > 24);
+    if (flow) {
+      if (reduceMotion.matches) {
+        flow.style.setProperty('--flow-progress', '1');
+      } else {
+        const rect = flow.getBoundingClientRect();
+        const start = window.innerHeight * 0.82;
+        const end = window.innerHeight * 0.38;
+        const p = Math.min(1, Math.max(0, (start - rect.top) / Math.max(1, rect.height + (start - end))));
+        flow.style.setProperty('--flow-progress', p.toFixed(3));
+      }
+    }
+  }
+
+  function requestScroll() {
+    if (!scrollQueued) {
+      scrollQueued = true;
+      requestAnimationFrame(onScroll);
+    }
+  }
+  window.addEventListener('scroll', requestScroll, { passive: true });
+  window.addEventListener('resize', requestScroll);
+  reduceMotion.addEventListener('change', () => { onScroll(); });
+  onScroll();
+
+  /* ——— scrollspy for the pill nav ——— */
+  const spyLinks = Array.from(navLinks.querySelectorAll('a[href^="#"]'));
+  const spySections = spyLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window && spySections.length) {
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        spyLinks.forEach((a) => {
+          const active = a.getAttribute('href') === '#' + entry.target.id;
+          a.classList.toggle('is-current', active);
+          if (active) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    spySections.forEach((section) => spy.observe(section));
+  }
+
+  /* ——— soft cursor glow for fine pointers ——— */
+  const cursorGlow = document.getElementById('cursorGlow');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  if (cursorGlow && finePointer.matches && !reduceMotion.matches) {
+    let gx = window.innerWidth / 2;
+    let gy = window.innerHeight / 2;
+    let tx = gx;
+    let ty = gy;
+    let glowVisible = false;
+    window.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'touch') return;
+      tx = event.clientX;
+      ty = event.clientY;
+      if (!glowVisible) {
+        glowVisible = true;
+        cursorGlow.style.opacity = '1';
+      }
+    }, { passive: true });
+    (function glowLoop() {
+      gx += (tx - gx) * 0.12;
+      gy += (ty - gy) * 0.12;
+      cursorGlow.style.transform = 'translate3d(' + (gx - 210).toFixed(1) + 'px,' + (gy - 210).toFixed(1) + 'px,0)';
+      requestAnimationFrame(glowLoop);
+    })();
+  }
+
+  applyLang('ru');
   </script>
-  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
-document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
 </body>
 </html>
