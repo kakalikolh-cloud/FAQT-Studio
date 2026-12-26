@@ -20,11 +20,94 @@
 /* Hallmark · finish-review: fix · subagent fresh context, 2026-12-25 · seams trimmed to one gap, study disclosure moved above plates, EN covers alts and nav labels; swap-test heads noted, copy kept */
 /* Hallmark · owner-requested motion: smooth anchor scroll, hero entrance, one scroll reveal per block, hover colour transitions · reduced-motion fallback in base.css and below */
 /* Hallmark · dropped "видеомонтаж · motion · sound", "01 / обо мне", "02 / портфолио", "03 / что я делаю", "04 / процесс", "05 / контакты", "creative video production / 2026" · Floor 54, 63 and 67 forbid eyebrows, middle-dot meta labels and tracked caps labels */
+/* Design upgrade: gradients, enhanced animations, better contrast, hover effects */
 @import url("./tokens.css");
 @import url("./base.css");
 
 :root { --nav-height: 72px; }
 html { scroll-behavior: smooth; }
+
+/* Design upgrades */
+.hero__gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, 
+    oklch(12.5% 0.008 55) 0%, 
+    oklch(16% 0.009 55) 50%, 
+    oklch(20.5% 0.01 55) 100%);
+  opacity: 0.7;
+  z-index: 0;
+}
+
+.hero h1 {
+  background: linear-gradient(135deg, 
+    var(--color-ink) 0%, 
+    var(--color-accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px oklch(73% 0.15 58 / 0.3);
+}
+
+.plate__img {
+  transition: transform 0.3s ease, filter 0.3s ease;
+  position: relative;
+}
+
+.plate__img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, 
+    transparent 0%, 
+    oklch(73% 0.15 58 / 0.1) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.plate:hover .plate__img {
+  transform: scale(1.05);
+  filter: brightness(1.1) contrast(1.1);
+}
+
+.plate:hover .plate__img::after {
+  opacity: 1;
+}
+
+.btn--primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn--primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, 
+    oklch(73% 0.15 58 / 0.2) 0%, 
+    transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn--primary:hover::before {
+  opacity: 1;
+}
+
+.site-head {
+  backdrop-filter: blur(10px);
+  background: oklch(12.5% 0.008 55 / 0.95);
+}
+
+.about__skills {
+  background: linear-gradient(135deg, 
+    oklch(20.5% 0.01 55) 0%, 
+    oklch(16% 0.009 55) 100%);
+  padding: var(--space-md);
+  border-radius: 4px;
+  border: 1px solid var(--color-rule);
+}
 
 h1, h2, h3, .display { text-transform: uppercase; }
 h3 { font-weight: 400; }
@@ -198,6 +281,7 @@ h3 { font-weight: 400; }
 
   <main id="main">
     <section class="hero grained" id="home" aria-labelledby="hero-title">
+      <div class="hero__gradient"></div>
       <div class="container">
         <div class="hero__in">
           <h1 id="hero-title" data-i="heroTitle">МОНТАЖ,<br>КОТОРЫЙ<br>ЦЕПЛЯЕТ.</h1>
